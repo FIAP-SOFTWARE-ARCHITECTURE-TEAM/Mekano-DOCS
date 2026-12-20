@@ -1,0 +1,1317 @@
+{
+  "format": 1,
+  "generated_at": "2026-12-20T03:47:09Z",
+  "workspace": "Mekano",
+  "entities": {
+    "adr": {
+      "ADR-001": {
+        "estado": "proposed",
+        "secao_hash": "04c361ee861cf7defab52c20c03208acb22585949dae34d022155c06efcabafb"
+      },
+      "ADR-002": {
+        "estado": "proposed",
+        "secao_hash": "d974c783e2b1725fd30ce67d59271e793c8dafd5cff2b475931c709225b6896d"
+      },
+      "ADR-003": {
+        "estado": "proposed",
+        "secao_hash": "4d84ffe301d1dd99539b54af2d7c95af00c5b1b6518df8e3bd43649510768188"
+      },
+      "ADR-004": {
+        "estado": "proposed",
+        "secao_hash": "f4431142f6e6188733e5cef3cce6094c4790407d9c06dfed8c810c8cfc39cef3"
+      },
+      "ADR-005": {
+        "estado": "proposed",
+        "secao_hash": "0e3cd01a2a49a2a5bc08a9ff959273c815f38c5a6eba0c533ebaa43d6c2693b0"
+      },
+      "ADR-006": {
+        "estado": "proposed",
+        "secao_hash": "e7199d04f43183eef210dd496a603957e1792a6c77d4e1bc35e2ef9b3c72092b"
+      },
+      "ADR-007": {
+        "estado": "proposed",
+        "secao_hash": "71720116c9743a6992e65c9510e1daf6cd52fbefbf0a6347d5c58177f635b49c"
+      },
+      "ADR-008": {
+        "estado": "proposed",
+        "secao_hash": "e2088ba7cab745d9a6b752da514c328ea20b179ce2c93d15c65f4f33563d569d"
+      },
+      "ADR-009": {
+        "estado": "proposed",
+        "secao_hash": "e32f6dde39321969ac9a4be1fa838306449a87c2d4e131ff729ce1978cfc1252"
+      },
+      "ADR-010": {
+        "estado": "proposed",
+        "secao_hash": "e55c50d546c8740fb747a95aaeb630de40d0d8946f3ec8f03d90e241ede566cf"
+      },
+      "ADR-011": {
+        "estado": "proposed",
+        "secao_hash": "69bdb8b424505d3c45c48be491f3264a0aeef4f4916edb214511c4cc1caf75f2"
+      },
+      "ADR-012": {
+        "estado": "proposed",
+        "secao_hash": "04c01a69a06ffdcf2b18e3bdc6543c012bd7b8f18ae866f16044280033be8430"
+      },
+      "ADR-013": {
+        "estado": "proposed",
+        "secao_hash": "e8f3124ee0f199b4f2f8d3739e147cf06a67df28175b375b21ddae89743048b9"
+      },
+      "ADR-014": {
+        "estado": "proposed",
+        "secao_hash": "3cbc27a2eecdbaae67f40b77051259a5f86c452c931ac8c9068d208a12f7e286"
+      },
+      "ADR-015": {
+        "estado": "proposed",
+        "secao_hash": "cbc1b0cff46604dc96f56c53ed471b09055210f44b6a96b8e60c7074345e830c"
+      },
+      "ADR-016": {
+        "estado": "proposed",
+        "secao_hash": "dece5b837880378cb83e9d2e31c8acf41927f9aa7f7547d83c115fb809bb144d"
+      },
+      "ADR-017": {
+        "estado": "proposed",
+        "secao_hash": "d19a61323c11ee4b2dc5d63a9bd5b449dc572f4ef3c8f439ac246125b4ed4345"
+      },
+      "ADR-018": {
+        "estado": "proposed",
+        "secao_hash": "fee2999d7e5585854ec9f5402928419c752e246d3c5ac820b001f52bf22a7656"
+      },
+      "ADR-019": {
+        "estado": "proposed",
+        "secao_hash": "07ff8a8833521b8f0cfe838ad788b1dbab717c97e8976265bfe09a36b5086a77"
+      },
+      "ADR-020": {
+        "estado": "proposed",
+        "secao_hash": "f2ba8b5dd841eb79c5cc683cf0a8835aead7bf823a82ee5d6df982a3897e30b4"
+      },
+      "ADR-021": {
+        "estado": "proposed",
+        "secao_hash": "adc1efd543b483823808d4a1700a7b6ef437e82b01a911e93745529baee0560c"
+      }
+    },
+    "cand": {},
+    "charter": {
+      "PROJECT_CHARTER.md": {
+        "status": "confirmed"
+      }
+    },
+    "cr": {
+      "CR-001": {
+        "estado": "pending",
+        "secao_hash": "83daa86ba19c080d408b891b6e3ed8d33668463329fffd286664eb6087463060"
+      },
+      "CR-002": {
+        "estado": "pending",
+        "secao_hash": "bde3593c6105a3a61fe01fc2e02eb7da91a01bd8f57867a721a9e96213bce7f1"
+      },
+      "CR-003": {
+        "estado": "pending",
+        "secao_hash": "f00bd268cad35c4dece15e05df6f9adf2cfe29ac5ff5822c2dd6f98784553fdb"
+      },
+      "CR-004": {
+        "estado": "pending",
+        "secao_hash": "35227e5f018e5311c9f16bd6ae4af64925d6c538c542fac2d4c9a00f0ecbc01a"
+      },
+      "CR-005": {
+        "estado": "pending",
+        "secao_hash": "574bfb624a5a9cfb277e953b92307f183c449f0d1b9f96d094034132109415ba"
+      },
+      "CR-006": {
+        "estado": "pending",
+        "secao_hash": "ea72c9b51f269b9797f4f118354017946f514ebd00c94c0ff8a41129a4a9bf56"
+      },
+      "CR-007": {
+        "estado": "pending",
+        "secao_hash": "6dd70f428f3d7cb0cc32679ddcadf6b57465a872eababc16791582a9ac2154f2"
+      },
+      "CR-008": {
+        "estado": "pending",
+        "secao_hash": "3446cfea96b94a414877d8f17e499eb7c316786ff41dceed482a005bae8503dc"
+      }
+    },
+    "feature": {
+      "RN-001": {
+        "status": "draft",
+        "anchor": "RN-001",
+        "tasks": {
+          "RN-001-1": "todo",
+          "RN-001-2": "todo"
+        }
+      },
+      "RN-002": {
+        "status": "draft",
+        "anchor": "RN-002",
+        "tasks": {
+          "RN-002-1": "todo",
+          "RN-002-2": "todo"
+        }
+      },
+      "RN-003": {
+        "status": "draft",
+        "anchor": "RN-003",
+        "tasks": {
+          "RN-003-1": "todo",
+          "RN-003-2": "todo"
+        }
+      },
+      "RN-004": {
+        "status": "draft",
+        "anchor": "RN-004",
+        "tasks": {
+          "RN-004-1": "todo",
+          "RN-004-2": "todo",
+          "RN-004-3": "todo"
+        }
+      },
+      "RN-005": {
+        "status": "draft",
+        "anchor": "RN-005",
+        "tasks": {
+          "RN-005-1": "todo",
+          "RN-005-2": "todo"
+        }
+      },
+      "RN-006": {
+        "status": "draft",
+        "anchor": "RN-006",
+        "tasks": {
+          "RN-006-1": "todo",
+          "RN-006-2": "todo",
+          "RN-006-3": "todo"
+        }
+      },
+      "RN-007": {
+        "status": "draft",
+        "anchor": "RN-007",
+        "tasks": {
+          "RN-007-1": "todo",
+          "RN-007-2": "todo",
+          "RN-007-3": "todo",
+          "RN-007-4": "todo"
+        }
+      },
+      "RN-008": {
+        "status": "draft",
+        "anchor": "RN-008",
+        "tasks": {
+          "RN-008-1": "todo",
+          "RN-008-2": "todo",
+          "RN-008-3": "todo"
+        }
+      },
+      "RN-009": {
+        "status": "draft",
+        "anchor": "RN-009",
+        "tasks": {
+          "RN-009-1": "todo",
+          "RN-009-2": "todo"
+        }
+      },
+      "RN-010": {
+        "status": "draft",
+        "anchor": "RN-010",
+        "tasks": {
+          "RN-010-1": "todo",
+          "RN-010-2": "todo"
+        }
+      },
+      "RN-011": {
+        "status": "draft",
+        "anchor": "RN-011",
+        "tasks": {
+          "RN-011-1": "todo",
+          "RN-011-2": "todo",
+          "RN-011-3": "todo",
+          "RN-011-4": "todo"
+        }
+      },
+      "RN-012": {
+        "status": "draft",
+        "anchor": "RN-012",
+        "tasks": {
+          "RN-012-1": "todo",
+          "RN-012-2": "todo",
+          "RN-012-3": "todo"
+        }
+      },
+      "RN-013": {
+        "status": "draft",
+        "anchor": "RN-013",
+        "tasks": {
+          "RN-013-1": "todo",
+          "RN-013-2": "todo",
+          "RN-013-3": "todo",
+          "RN-013-4": "todo"
+        }
+      },
+      "RN-014": {
+        "status": "draft",
+        "anchor": "RN-014",
+        "tasks": {
+          "RN-014-1": "todo",
+          "RN-014-2": "todo",
+          "RN-014-3": "todo",
+          "RN-014-4": "todo",
+          "RN-014-5": "todo"
+        }
+      },
+      "RN-015": {
+        "status": "draft",
+        "anchor": "RN-015",
+        "tasks": {
+          "RN-015-1": "todo",
+          "RN-015-2": "todo",
+          "RN-015-3": "todo"
+        }
+      },
+      "RN-016": {
+        "status": "draft",
+        "anchor": "RN-016",
+        "tasks": {
+          "RN-016-1": "todo",
+          "RN-016-2": "todo",
+          "RN-016-3": "todo",
+          "RN-016-4": "todo"
+        }
+      },
+      "RN-017": {
+        "status": "draft",
+        "anchor": "RN-017",
+        "tasks": {
+          "RN-017-1": "todo",
+          "RN-017-2": "todo",
+          "RN-017-3": "todo",
+          "RN-017-4": "todo"
+        }
+      },
+      "RN-018": {
+        "status": "draft",
+        "anchor": "RN-018",
+        "tasks": {
+          "RN-018-1": "todo",
+          "RN-018-2": "todo",
+          "RN-018-3": "todo"
+        }
+      },
+      "RN-019": {
+        "status": "draft",
+        "anchor": "RN-019",
+        "tasks": {
+          "RN-019-1": "todo",
+          "RN-019-2": "todo",
+          "RN-019-3": "todo",
+          "RN-019-4": "todo"
+        }
+      },
+      "RN-020": {
+        "status": "draft",
+        "anchor": "RN-020",
+        "tasks": {
+          "RN-020-1": "todo",
+          "RN-020-2": "todo",
+          "RN-020-3": "todo",
+          "RN-020-4": "todo",
+          "RN-020-5": "todo"
+        }
+      },
+      "RN-021": {
+        "status": "draft",
+        "anchor": "RN-021",
+        "tasks": {
+          "RN-021-1": "todo",
+          "RN-021-2": "todo",
+          "RN-021-3": "todo",
+          "RN-021-4": "todo",
+          "RN-021-5": "todo",
+          "RN-021-6": "todo"
+        }
+      },
+      "RN-022": {
+        "status": "draft",
+        "anchor": "RN-022",
+        "tasks": {
+          "RN-022-1": "todo",
+          "RN-022-2": "todo",
+          "RN-022-3": "todo",
+          "RN-022-4": "todo"
+        }
+      },
+      "RN-023": {
+        "status": "draft",
+        "anchor": "RN-023",
+        "tasks": {
+          "RN-023-1": "todo",
+          "RN-023-2": "todo"
+        }
+      },
+      "RN-024": {
+        "status": "draft",
+        "anchor": "RN-024",
+        "tasks": {
+          "RN-024-1": "todo",
+          "RN-024-2": "todo"
+        }
+      },
+      "RN-025": {
+        "status": "draft",
+        "anchor": "RN-025",
+        "tasks": {
+          "RN-025-1": "todo",
+          "RN-025-2": "todo"
+        }
+      },
+      "RN-026": {
+        "status": "draft",
+        "anchor": "RN-026",
+        "tasks": {
+          "RN-026-1": "todo",
+          "RN-026-2": "todo",
+          "RN-026-3": "todo"
+        }
+      },
+      "RN-027": {
+        "status": "draft",
+        "anchor": "RN-027",
+        "tasks": {
+          "RN-027-1": "todo",
+          "RN-027-2": "todo"
+        }
+      },
+      "RN-028": {
+        "status": "draft",
+        "anchor": "RN-028",
+        "tasks": {
+          "RN-028-1": "todo",
+          "RN-028-2": "todo",
+          "RN-028-3": "todo",
+          "RN-028-4": "todo",
+          "RN-028-5": "todo",
+          "RN-028-6": "todo",
+          "RN-028-7": "todo"
+        }
+      },
+      "RN-029": {
+        "status": "draft",
+        "anchor": "RN-029",
+        "tasks": {
+          "RN-029-1": "todo",
+          "RN-029-2": "todo",
+          "RN-029-3": "todo",
+          "RN-029-4": "todo",
+          "RN-029-5": "todo"
+        }
+      },
+      "RN-030": {
+        "status": "draft",
+        "anchor": "RN-030",
+        "tasks": {
+          "RN-030-1": "todo",
+          "RN-030-2": "todo",
+          "RN-030-3": "todo"
+        }
+      },
+      "RN-031": {
+        "status": "draft",
+        "anchor": "RN-031",
+        "tasks": {
+          "RN-031-1": "todo",
+          "RN-031-2": "todo",
+          "RN-031-3": "todo",
+          "RN-031-4": "todo",
+          "RN-031-5": "todo"
+        }
+      },
+      "RN-032": {
+        "status": "draft",
+        "anchor": "RN-032",
+        "tasks": {
+          "RN-032-1": "todo",
+          "RN-032-2": "todo"
+        }
+      },
+      "RN-033": {
+        "status": "draft",
+        "anchor": "RN-033",
+        "tasks": {
+          "RN-033-1": "todo",
+          "RN-033-2": "todo",
+          "RN-033-3": "todo"
+        }
+      },
+      "RN-034": {
+        "status": "draft",
+        "anchor": "RN-034",
+        "tasks": {
+          "RN-034-1": "todo",
+          "RN-034-2": "todo",
+          "RN-034-3": "todo"
+        }
+      },
+      "RN-035": {
+        "status": "draft",
+        "anchor": "RN-035",
+        "tasks": {
+          "RN-035-1": "todo",
+          "RN-035-2": "todo",
+          "RN-035-3": "todo"
+        }
+      },
+      "RN-036": {
+        "status": "draft",
+        "anchor": "RN-036",
+        "tasks": {
+          "RN-036-1": "todo",
+          "RN-036-2": "todo",
+          "RN-036-3": "todo"
+        }
+      },
+      "RN-037": {
+        "status": "draft",
+        "anchor": "RN-037",
+        "tasks": {
+          "RN-037-1": "todo",
+          "RN-037-2": "todo"
+        }
+      },
+      "RN-038": {
+        "status": "draft",
+        "anchor": "RN-038",
+        "tasks": {
+          "RN-038-1": "todo",
+          "RN-038-2": "todo",
+          "RN-038-3": "todo",
+          "RN-038-4": "todo"
+        }
+      },
+      "RN-039": {
+        "status": "draft",
+        "anchor": "RN-039",
+        "tasks": {
+          "RN-039-1": "todo",
+          "RN-039-2": "todo",
+          "RN-039-3": "todo"
+        }
+      },
+      "RN-040": {
+        "status": "draft",
+        "anchor": "RN-040",
+        "tasks": {
+          "RN-040-1": "todo",
+          "RN-040-2": "todo",
+          "RN-040-3": "todo"
+        }
+      },
+      "RN-041": {
+        "status": "draft",
+        "anchor": "RN-041",
+        "tasks": {
+          "RN-041-1": "todo",
+          "RN-041-2": "todo",
+          "RN-041-3": "todo"
+        }
+      },
+      "RN-042": {
+        "status": "draft",
+        "anchor": "RN-042",
+        "tasks": {
+          "RN-042-1": "todo",
+          "RN-042-2": "todo"
+        }
+      },
+      "RN-043": {
+        "status": "draft",
+        "anchor": "RN-043",
+        "tasks": {
+          "RN-043-1": "todo",
+          "RN-043-2": "todo",
+          "RN-043-3": "todo",
+          "RN-043-4": "todo",
+          "RN-043-5": "todo",
+          "RN-043-6": "todo",
+          "RN-043-7": "todo"
+        }
+      },
+      "RN-044": {
+        "status": "draft",
+        "anchor": "RN-044",
+        "tasks": {
+          "RN-044-1": "todo",
+          "RN-044-2": "todo",
+          "RN-044-3": "todo"
+        }
+      },
+      "RN-045": {
+        "status": "draft",
+        "anchor": "RN-045",
+        "tasks": {
+          "RN-045-1": "todo",
+          "RN-045-2": "todo"
+        }
+      },
+      "RN-046": {
+        "status": "draft",
+        "anchor": "RN-046",
+        "tasks": {
+          "RN-046-1": "todo",
+          "RN-046-2": "todo",
+          "RN-046-3": "todo",
+          "RN-046-4": "todo",
+          "RN-046-5": "todo",
+          "RN-046-6": "todo"
+        }
+      },
+      "RN-047": {
+        "status": "draft",
+        "anchor": "RN-047",
+        "tasks": {
+          "RN-047-1": "todo",
+          "RN-047-2": "todo",
+          "RN-047-3": "todo",
+          "RN-047-4": "todo",
+          "RN-047-5": "todo"
+        }
+      },
+      "RN-048": {
+        "status": "draft",
+        "anchor": "RN-048",
+        "tasks": {
+          "RN-048-1": "todo",
+          "RN-048-2": "todo",
+          "RN-048-3": "todo",
+          "RN-048-4": "todo",
+          "RN-048-5": "todo"
+        }
+      },
+      "RN-049": {
+        "status": "draft",
+        "anchor": "RN-049",
+        "tasks": {
+          "RN-049-1": "todo",
+          "RN-049-2": "todo",
+          "RN-049-3": "todo",
+          "RN-049-4": "todo",
+          "RN-049-5": "todo",
+          "RN-049-6": "todo"
+        }
+      },
+      "RN-050": {
+        "status": "draft",
+        "anchor": "RN-050",
+        "tasks": {
+          "RN-050-1": "todo",
+          "RN-050-10": "todo",
+          "RN-050-11": "todo",
+          "RN-050-12": "todo",
+          "RN-050-13": "todo",
+          "RN-050-14": "todo",
+          "RN-050-15": "todo",
+          "RN-050-16": "todo",
+          "RN-050-17": "todo",
+          "RN-050-2": "todo",
+          "RN-050-3": "todo",
+          "RN-050-4": "todo",
+          "RN-050-5": "todo",
+          "RN-050-6": "todo",
+          "RN-050-7": "todo",
+          "RN-050-8": "todo",
+          "RN-050-9": "todo"
+        }
+      },
+      "RN-051": {
+        "status": "draft",
+        "anchor": "RN-051",
+        "tasks": {
+          "RN-051-1": "todo",
+          "RN-051-2": "todo",
+          "RN-051-3": "todo",
+          "RN-051-4": "todo"
+        }
+      },
+      "RN-052": {
+        "status": "draft",
+        "anchor": "RN-052",
+        "tasks": {
+          "RN-052-1": "todo",
+          "RN-052-2": "todo",
+          "RN-052-3": "todo",
+          "RN-052-4": "todo",
+          "RN-052-5": "todo",
+          "RN-052-6": "todo",
+          "RN-052-7": "todo"
+        }
+      },
+      "RN-053": {
+        "status": "draft",
+        "anchor": "RN-053",
+        "tasks": {
+          "RN-053-1": "todo",
+          "RN-053-2": "todo",
+          "RN-053-3": "todo",
+          "RN-053-4": "todo",
+          "RN-053-5": "todo",
+          "RN-053-6": "todo",
+          "RN-053-7": "todo"
+        }
+      },
+      "RN-054": {
+        "status": "draft",
+        "anchor": "RN-054",
+        "tasks": {
+          "RN-054-1": "todo",
+          "RN-054-2": "todo",
+          "RN-054-3": "todo"
+        }
+      },
+      "RN-055": {
+        "status": "draft",
+        "anchor": "RN-055",
+        "tasks": {
+          "RN-055-1": "todo",
+          "RN-055-10": "todo",
+          "RN-055-2": "todo",
+          "RN-055-3": "todo",
+          "RN-055-4": "todo",
+          "RN-055-5": "todo",
+          "RN-055-6": "todo",
+          "RN-055-7": "todo",
+          "RN-055-8": "todo",
+          "RN-055-9": "todo"
+        }
+      },
+      "RN-056": {
+        "status": "draft",
+        "anchor": "RN-056",
+        "tasks": {
+          "RN-056-1": "todo",
+          "RN-056-10": "todo",
+          "RN-056-11": "todo",
+          "RN-056-12": "todo",
+          "RN-056-13": "todo",
+          "RN-056-14": "todo",
+          "RN-056-15": "todo",
+          "RN-056-16": "todo",
+          "RN-056-2": "todo",
+          "RN-056-3": "todo",
+          "RN-056-4": "todo",
+          "RN-056-5": "todo",
+          "RN-056-6": "todo",
+          "RN-056-7": "todo",
+          "RN-056-8": "todo",
+          "RN-056-9": "todo"
+        }
+      },
+      "RN-057": {
+        "status": "draft",
+        "anchor": "RN-057",
+        "tasks": {
+          "RN-057-1": "todo",
+          "RN-057-2": "todo",
+          "RN-057-3": "todo"
+        }
+      },
+      "RN-058": {
+        "status": "draft",
+        "anchor": "RN-058",
+        "tasks": {
+          "RN-058-1": "todo",
+          "RN-058-2": "todo"
+        }
+      },
+      "RN-059": {
+        "status": "draft",
+        "anchor": "RN-059",
+        "tasks": {
+          "RN-059-1": "todo",
+          "RN-059-2": "todo",
+          "RN-059-3": "todo",
+          "RN-059-4": "todo"
+        }
+      },
+      "RN-060": {
+        "status": "draft",
+        "anchor": "RN-060",
+        "tasks": {
+          "RN-060-1": "todo",
+          "RN-060-2": "todo",
+          "RN-060-3": "todo"
+        }
+      },
+      "RN-061": {
+        "status": "draft",
+        "anchor": "RN-061",
+        "tasks": {
+          "RN-061-1": "todo",
+          "RN-061-2": "todo",
+          "RN-061-3": "todo",
+          "RN-061-4": "todo"
+        }
+      },
+      "RN-062": {
+        "status": "draft",
+        "anchor": "RN-062",
+        "tasks": {
+          "RN-062-1": "todo",
+          "RN-062-2": "todo",
+          "RN-062-3": "todo",
+          "RN-062-4": "todo",
+          "RN-062-5": "todo",
+          "RN-062-6": "todo",
+          "RN-062-7": "todo"
+        }
+      },
+      "RN-063": {
+        "status": "draft",
+        "anchor": "RN-063",
+        "tasks": {
+          "RN-063-1": "todo",
+          "RN-063-2": "todo",
+          "RN-063-3": "todo",
+          "RN-063-4": "todo",
+          "RN-063-5": "todo",
+          "RN-063-6": "todo",
+          "RN-063-7": "todo"
+        }
+      },
+      "RN-064": {
+        "status": "draft",
+        "anchor": "RN-064",
+        "tasks": {
+          "RN-064-1": "todo",
+          "RN-064-2": "todo",
+          "RN-064-3": "todo",
+          "RN-064-4": "todo",
+          "RN-064-5": "todo",
+          "RN-064-6": "todo"
+        }
+      }
+    },
+    "pend": {
+      "PEND-001": {
+        "estado": "open",
+        "secao_hash": "7b088cd3e4b5f081ab2a28b29fc93851c4547cb260db7dd8ffec74ce1331d15a"
+      },
+      "PEND-002": {
+        "estado": "open",
+        "secao_hash": "876bfcda413517635eee45610dedb237d77efefcf14a6b677788c6fec3788328"
+      },
+      "PEND-003": {
+        "estado": "open",
+        "secao_hash": "ca2978cdd2b5a94b0393b7ca62b6a611d39bbc553ef33dd088fa070e56b65549"
+      },
+      "PEND-004": {
+        "estado": "open",
+        "secao_hash": "d724b9391dffa9b6cbc5f35ef262b3d8fd28480b97c02631eefed808e578936f"
+      },
+      "PEND-005": {
+        "estado": "open",
+        "secao_hash": "1b84551a695aafa683e4698a5121d2bc491ae193a745d35589c948c7ac3055de"
+      },
+      "PEND-006": {
+        "estado": "open",
+        "secao_hash": "14bc2e5e451fc9f5fad9ae7d313f07a6c8200805aabbedf989c1c160aa68c5ff"
+      },
+      "PEND-007": {
+        "estado": "open",
+        "secao_hash": "09c40e1e7fa1f820ea670ef7990c85e431a064c8d86730162ae5a350c4cb9374"
+      },
+      "PEND-008": {
+        "estado": "open",
+        "secao_hash": "caac3d5d0cb2169618ccda36ff96d52f0f7788f522c07baae9b659f620a2bd63"
+      },
+      "PEND-009": {
+        "estado": "open",
+        "secao_hash": "8be7c3903de48e85eeec66d844a48cbce9e345f64f2708449f92f5efee04aef7"
+      },
+      "PEND-010": {
+        "estado": "open",
+        "secao_hash": "8fb51e96133ea4bda5b784f2b0463acace6bb2b5bb515a13fb9d247726e7ddd4"
+      },
+      "PEND-011": {
+        "estado": "open",
+        "secao_hash": "af964aea18f71e04231fc237c568f708dd81e56b12f71a2a78bc0ca11dc5ebd5"
+      },
+      "PEND-012": {
+        "estado": "open",
+        "secao_hash": "0d8061f70fee40d1aff454600b544409304cdad9fe328502aaf33cb2de508289"
+      },
+      "PEND-013": {
+        "estado": "open",
+        "secao_hash": "9387063514ea94e714e97ca078008c0efe4019959689a9e8322866a17494291d"
+      },
+      "PEND-014": {
+        "estado": "open",
+        "secao_hash": "27c080027bbc899096e547d2b4b33088b84f986df8c1c633909991ba80fa394c"
+      }
+    },
+    "rn": {
+      "RN-001": {
+        "estado": "draft",
+        "secao_hash": "f04116efc93db46aae2af4859ebea8a40c7e6a7a334a0c43c1cb2858e5fe5d4f"
+      },
+      "RN-002": {
+        "estado": "draft",
+        "secao_hash": "97df6e3d393efa01e25a8cc7ece17ec5d3706d72862187810e04ff315d34d6aa"
+      },
+      "RN-003": {
+        "estado": "draft",
+        "secao_hash": "1d8dae6d6c1f2d3e16c85b7df190759b67c0d9a8c25ae2ee976fe17e8605b2d8"
+      },
+      "RN-004": {
+        "estado": "draft",
+        "secao_hash": "84686ae6997d6410dc82999fe6e9dcb7362dd8646aaf155127edf1935a8e5026"
+      },
+      "RN-005": {
+        "estado": "draft",
+        "secao_hash": "0a9f3755d64f326b87bd5c1fbb440d16dc8df441ee6cfedc1b6cd17ac377d5da"
+      },
+      "RN-006": {
+        "estado": "draft",
+        "secao_hash": "01e2838cbe50791aacc7b6b9da5c2e9a0ef6ee448cc9e60c7a73db179b4669db"
+      },
+      "RN-007": {
+        "estado": "draft",
+        "secao_hash": "0ed84485a8653178ca2398a19a4b0081b6ceb8eaac25935e5211b38ff6487bd7"
+      },
+      "RN-008": {
+        "estado": "draft",
+        "secao_hash": "5dc4b577b18a57394bf660b927b3b318a0d092873b568b20fec918cdbe18509c"
+      },
+      "RN-009": {
+        "estado": "draft",
+        "secao_hash": "69bcafa5b257813a53e77dd515412ca9f9c9e82fa449704b7a76282313b60066"
+      },
+      "RN-010": {
+        "estado": "draft",
+        "secao_hash": "c008603d815add6f04949003a48e0791befec46d9815bda2c0469366c8713e88"
+      },
+      "RN-011": {
+        "estado": "draft",
+        "secao_hash": "f82827ee6ddd474dc69b6e3eb556d730ada08783dee8e0e6d3ae2df7b36acc39"
+      },
+      "RN-012": {
+        "estado": "draft",
+        "secao_hash": "516606a1fb96dc5c68bc0b8b8097211afc11905c757961dd44b2ddfb06510d16"
+      },
+      "RN-013": {
+        "estado": "draft",
+        "secao_hash": "08be6a1ec86427c24e73e1db7a37c37412d488caefb5ef1d881ec9c696b94f92"
+      },
+      "RN-014": {
+        "estado": "draft",
+        "secao_hash": "d4153e42ed49910654ffb7358e9d8baeccfaaf9be5541e554c74dc71f81df3e1"
+      },
+      "RN-015": {
+        "estado": "draft",
+        "secao_hash": "c3ca2314bd1901aa95890422010a050a14d565ceb15a5012537a338ff195094e"
+      },
+      "RN-016": {
+        "estado": "draft",
+        "secao_hash": "bf0d254a0c783836bfdaff7fd94e86363f68686e46fccc2ab0aaa65284bd79d9"
+      },
+      "RN-017": {
+        "estado": "draft",
+        "secao_hash": "7f548cd7b3f753658defe1c6bb5aba3d4f336348502377d99cc6bfc80d42ea88"
+      },
+      "RN-018": {
+        "estado": "draft",
+        "secao_hash": "98b29860acc71c7e041162301cee585f9d0cfe2e9a031a0ea1f4e8ed03823580"
+      },
+      "RN-019": {
+        "estado": "draft",
+        "secao_hash": "ec487b1d0bc6b1d06e887baf9ed6a22ecf07077d529347218c3ffc6bd4cb5bfd"
+      },
+      "RN-020": {
+        "estado": "draft",
+        "secao_hash": "64c8bafb06bcc4525d896c37503bb0a83e1903c416cb2119937b120d74abc31a"
+      },
+      "RN-021": {
+        "estado": "draft",
+        "secao_hash": "e0b23c8cc2564435806d7d4598453701c3d57c3f068a8377459589347c13ce29"
+      },
+      "RN-022": {
+        "estado": "draft",
+        "secao_hash": "59a5f223c81712f95b855783643788f5a56f61d075f9b87f352c7d2283b8ae5d"
+      },
+      "RN-023": {
+        "estado": "draft",
+        "secao_hash": "3f90e7ed85c59ffdd91080a73d2c101ae3a4428156750d5eef27c9def19facd5"
+      },
+      "RN-024": {
+        "estado": "draft",
+        "secao_hash": "024462a62e8d6cd010d52f5059fcfe7834fd4f1acafda62563fe456b89600958"
+      },
+      "RN-025": {
+        "estado": "draft",
+        "secao_hash": "1942fb2f789c6cfa1124dcc8d414d33531b35f9d5146e76f5b4ad9dcbd3afa48"
+      },
+      "RN-026": {
+        "estado": "draft",
+        "secao_hash": "590aad21942bf6ed92119eb9203efa38d554b35759eeaa66bc2945c37f6942f0"
+      },
+      "RN-027": {
+        "estado": "draft",
+        "secao_hash": "095af977733ad9ce398c62392474e119c829f06e07f926dc573c3a4eae6629ba"
+      },
+      "RN-028": {
+        "estado": "draft",
+        "secao_hash": "6d82f17e9fd45124b05271271fcc28a19132e874995855cbfecac96ec371a975"
+      },
+      "RN-029": {
+        "estado": "draft",
+        "secao_hash": "3c445ca12b3291f4e432f020595d02361c45e30a5483f88a4f52d13d0020b714"
+      },
+      "RN-030": {
+        "estado": "draft",
+        "secao_hash": "454c13f452c3e17c10bc13e40ef2583cf9dbda50b9fe7a1f04680b9fe2198c77"
+      },
+      "RN-031": {
+        "estado": "draft",
+        "secao_hash": "3f952b2d5fb5610de12e2c94fc5c7bcd7bd15b8abe0abd93892dd5fdb2180a2f"
+      },
+      "RN-032": {
+        "estado": "draft",
+        "secao_hash": "321d5c7ea5b74fd294dcc95bcfa1894e107e9b1340428ff9bdd5192855e3083d"
+      },
+      "RN-033": {
+        "estado": "draft",
+        "secao_hash": "9ecf7edaaf3232d189e51e123bacab8a9e4d777eb39b75bed95aecf2dc15eb16"
+      },
+      "RN-034": {
+        "estado": "draft",
+        "secao_hash": "91be0656f3b399d967f576c410e6148a1486b00a4f4edf03f64e51d796c7c69e"
+      },
+      "RN-035": {
+        "estado": "draft",
+        "secao_hash": "40a7ac3e52d1fb4742f2bc393f6e3a961281fbf01b8e8dac989e2bf3de7b1eec"
+      },
+      "RN-036": {
+        "estado": "draft",
+        "secao_hash": "9d4c73cdc1a4f086fff88cc221506f2c830652d82ac35afa7d389f60af562946"
+      },
+      "RN-037": {
+        "estado": "draft",
+        "secao_hash": "3cc73e8b9c7e60168469e5729034362c9083b6a32f0450cd207e4942d20a7190"
+      },
+      "RN-038": {
+        "estado": "draft",
+        "secao_hash": "78a22c7eead457cd116094fe75c10919cd26b44daf9cbd314d6e8decf4212c76"
+      },
+      "RN-039": {
+        "estado": "draft",
+        "secao_hash": "25eeb0d76ac0c9ab89b02ca96afbe2cb2bfcc95ad2b7d20f02c6fd1392600b52"
+      },
+      "RN-040": {
+        "estado": "draft",
+        "secao_hash": "136b5dc6efaa508318519f63425ee87d2e7df15a2ea2dfefbb21c8ce5ffc57a0"
+      },
+      "RN-041": {
+        "estado": "draft",
+        "secao_hash": "875aba03a0b4f1ca1a22e1eb8e616c5cc97b6f233f4467cb116431238a705692"
+      },
+      "RN-042": {
+        "estado": "draft",
+        "secao_hash": "865a1ffc08118f88da31caf36d16fd23eeeeb55e7e061efa39eeb586ff04eb38"
+      },
+      "RN-043": {
+        "estado": "draft",
+        "secao_hash": "fa4e9490a09eb5ea5cc2ef88f7dab8abf080123b3590d13957356a8469abe5d6"
+      },
+      "RN-044": {
+        "estado": "draft",
+        "secao_hash": "b4363b171a4d3f9a08ea58a3abdb83b8291e86cd452322b3a099514de15bef7a"
+      },
+      "RN-045": {
+        "estado": "draft",
+        "secao_hash": "d1e218961ef0652f4785732df7596b26f8ef34df6c9f8c5942d0ab8e3f3b65ec"
+      },
+      "RN-046": {
+        "estado": "draft",
+        "secao_hash": "c0a5f7ecfeb7ada6b1050a30aa6c27520fb6c7a2dbd334202a3c653ca6ace6f5"
+      },
+      "RN-047": {
+        "estado": "draft",
+        "secao_hash": "eff684a5f1edac2f114d12a6c425741eb05c4d0fc3c9e21f92a4e36fa9e44502"
+      },
+      "RN-048": {
+        "estado": "draft",
+        "secao_hash": "d55b105c6921d313940705d02c5932fa994cb5a159ae14e4a7e652b20ed231e4"
+      },
+      "RN-049": {
+        "estado": "draft",
+        "secao_hash": "51eb707e15fa424ad653c800ec981f2e4e9609a40e9951ccee8b68979d20d3fd"
+      },
+      "RN-050": {
+        "estado": "draft",
+        "secao_hash": "f3672de0a8064201e0d89d1c2251ae465769d6b84769d1819b2b9886ebbe54ee"
+      },
+      "RN-051": {
+        "estado": "draft",
+        "secao_hash": "b907ba9125846aa5659ed9d59084771e37cfe3052fdf59e4e74280c036e98c7c"
+      },
+      "RN-052": {
+        "estado": "draft",
+        "secao_hash": "bde896a4a8cf6943b4d5480ccf2e1a4e2ef3fc78b759318ddf8b45b2a341eaf4"
+      },
+      "RN-053": {
+        "estado": "draft",
+        "secao_hash": "d9348c1056ccc791d7ff1815d66703a0c2d6bdaa4a73db9c64d99690a0d52923"
+      },
+      "RN-054": {
+        "estado": "draft",
+        "secao_hash": "df5214428f57fc112661429dd0def3ef8a209b2a23d71d8735b23d2ec8d577e0"
+      },
+      "RN-055": {
+        "estado": "draft",
+        "secao_hash": "5a9ccf405aa714d11938adb1c133f98af7ad2c409dfcf8c8e8eb7529aa531e68"
+      },
+      "RN-056": {
+        "estado": "draft",
+        "secao_hash": "205dece04b62f17e6fadc289c6aff17520df0f5b89bc80e966efd3a9d23049fd"
+      },
+      "RN-057": {
+        "estado": "draft",
+        "secao_hash": "094c5f138fa1fffb6beb1d3c99438c7f5d5d3a3e9eeaf99d7f19237c5d8a52fe"
+      },
+      "RN-058": {
+        "estado": "draft",
+        "secao_hash": "9af66a5afdadc721af585c6c4fade6159d276d85939fcebdaf87ca0e52443efc"
+      },
+      "RN-059": {
+        "estado": "draft",
+        "secao_hash": "c37766c51135818350fc8f5dadd1e3e20dbfb8d33a0d0cdaef26ffa8479cacc2"
+      },
+      "RN-060": {
+        "estado": "draft",
+        "secao_hash": "012ad0373008a9acbe94960a6a5ce36f719039cb9e055a946b77532e888c1343"
+      },
+      "RN-061": {
+        "estado": "draft",
+        "secao_hash": "e08554c923fc302390dd9d6d64aac58837a92bfd379ef13bb09146508bfdb2f6"
+      },
+      "RN-062": {
+        "estado": "draft",
+        "secao_hash": "b9a5e6442473184625e3991497969237bd9cdba0a368bab7af06abc4c076034c"
+      },
+      "RN-063": {
+        "estado": "draft",
+        "secao_hash": "917470b0c5effdfe4bd3114180f2b6adf685153e8ae09d4ca4ba393d1e43f484"
+      },
+      "RN-064": {
+        "estado": "draft",
+        "secao_hash": "a19f1205ed31ad9145846e9d0c573a0ab50f033cad1ca7bb37e8f628b0f2e007"
+      }
+    },
+    "spec": {
+      "RN-001": {
+        "estado": "current"
+      },
+      "RN-002": {
+        "estado": "current"
+      },
+      "RN-003": {
+        "estado": "current"
+      },
+      "RN-004": {
+        "estado": "current"
+      },
+      "RN-005": {
+        "estado": "current"
+      },
+      "RN-006": {
+        "estado": "current"
+      },
+      "RN-007": {
+        "estado": "current"
+      },
+      "RN-008": {
+        "estado": "current"
+      },
+      "RN-009": {
+        "estado": "current"
+      },
+      "RN-010": {
+        "estado": "current"
+      },
+      "RN-011": {
+        "estado": "current"
+      },
+      "RN-012": {
+        "estado": "current"
+      },
+      "RN-013": {
+        "estado": "current"
+      },
+      "RN-014": {
+        "estado": "current"
+      },
+      "RN-015": {
+        "estado": "current"
+      },
+      "RN-016": {
+        "estado": "current"
+      },
+      "RN-017": {
+        "estado": "current"
+      },
+      "RN-018": {
+        "estado": "current"
+      },
+      "RN-019": {
+        "estado": "current"
+      },
+      "RN-020": {
+        "estado": "current"
+      },
+      "RN-021": {
+        "estado": "current"
+      },
+      "RN-022": {
+        "estado": "current"
+      },
+      "RN-023": {
+        "estado": "current"
+      },
+      "RN-024": {
+        "estado": "current"
+      },
+      "RN-025": {
+        "estado": "current"
+      },
+      "RN-026": {
+        "estado": "current"
+      },
+      "RN-027": {
+        "estado": "current"
+      },
+      "RN-028": {
+        "estado": "current"
+      },
+      "RN-029": {
+        "estado": "current"
+      },
+      "RN-030": {
+        "estado": "current"
+      },
+      "RN-031": {
+        "estado": "current"
+      },
+      "RN-032": {
+        "estado": "current"
+      },
+      "RN-033": {
+        "estado": "current"
+      },
+      "RN-034": {
+        "estado": "current"
+      },
+      "RN-035": {
+        "estado": "current"
+      },
+      "RN-036": {
+        "estado": "current"
+      },
+      "RN-037": {
+        "estado": "current"
+      },
+      "RN-038": {
+        "estado": "current"
+      },
+      "RN-039": {
+        "estado": "current"
+      },
+      "RN-040": {
+        "estado": "current"
+      },
+      "RN-041": {
+        "estado": "current"
+      },
+      "RN-042": {
+        "estado": "current"
+      },
+      "RN-043": {
+        "estado": "current"
+      },
+      "RN-044": {
+        "estado": "current"
+      },
+      "RN-045": {
+        "estado": "current"
+      },
+      "RN-046": {
+        "estado": "current"
+      },
+      "RN-047": {
+        "estado": "current"
+      },
+      "RN-048": {
+        "estado": "current"
+      },
+      "RN-049": {
+        "estado": "current"
+      },
+      "RN-050": {
+        "estado": "current"
+      },
+      "RN-051": {
+        "estado": "current"
+      },
+      "RN-052": {
+        "estado": "current"
+      },
+      "RN-053": {
+        "estado": "current"
+      },
+      "RN-054": {
+        "estado": "current"
+      },
+      "RN-055": {
+        "estado": "current"
+      },
+      "RN-056": {
+        "estado": "current"
+      },
+      "RN-057": {
+        "estado": "current"
+      },
+      "RN-058": {
+        "estado": "current"
+      },
+      "RN-059": {
+        "estado": "current"
+      },
+      "RN-060": {
+        "estado": "current"
+      },
+      "RN-061": {
+        "estado": "current"
+      },
+      "RN-062": {
+        "estado": "current"
+      },
+      "RN-063": {
+        "estado": "current"
+      },
+      "RN-064": {
+        "estado": "current"
+      }
+    }
+  },
+  "counts": {
+    "adr": 21,
+    "adr_proposed": 21,
+    "cand": 0,
+    "cr": 8,
+    "cr_pending": 8,
+    "feature": 64,
+    "feature_draft": 64,
+    "features_done": 0,
+    "pend": 14,
+    "pend_open": 14,
+    "rn": 64,
+    "rn_draft": 64,
+    "spec": 64,
+    "spec_current": 64,
+    "task": 270,
+    "task_todo": 270
+  }
+}

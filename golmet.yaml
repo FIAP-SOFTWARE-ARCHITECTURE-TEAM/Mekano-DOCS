@@ -1,0 +1,4 @@
+format: 1
+container: true
+versioning: org-repo
+products: [Mekano]
