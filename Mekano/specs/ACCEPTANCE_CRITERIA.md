@@ -808,7 +808,7 @@ Cenários em Gherkin (Dado, Quando, Então), um bloco por RN, derivados do padr�
 ### Cenário: isolamento
 - Dado qualquer serviço
 - Quando se inspeciona o acesso a dados
-- Então só o próprio serviço acessa o seu banco (exceção: a função de login, ADR-012, estendida a `usuarios_equipe` na CR-008) e o Execution usa DynamoDB
+- Então só o próprio serviço acessa o seu banco, sem exceção (CR-011), e o Execution usa DynamoDB
 
 ## RN-052 — Cobertura mínima de 80%
 
@@ -1067,7 +1067,7 @@ Cenários em Gherkin (Dado, Quando, Então), um bloco por RN, derivados do padr�
 ### Cenário: dados lidos e credencial
 - Dado o login de um cliente
 - Quando a função consulta o cadastro
-- Então ela lê apenas UUID, CPF, nome, status e perfil, no banco do Registry, com credencial somente leitura (ADR-012, ADR-018)
+- Então ela recebe do Registry só UUID, nome, status e perfil, pela **API interna do Registry**, autenticada com o token de serviço `service:auth` (CR-011, ADR-025), sem acessar o banco (CR-011)
 
 ### Cenário: perfil do cliente não é editável
 - Dado o cadastro de clientes do Registry
@@ -1159,7 +1159,7 @@ Cenários em Gherkin (Dado, Quando, Então), um bloco por RN, derivados do padr�
 ### Cenário: login lê a tabela de usuários da equipe
 - Dado o login de um integrante da equipe
 - Quando a função consulta o cadastro
-- Então ela lê só as colunas de login de `usuarios_equipe` no banco do Registry, com a mesma credencial somente leitura do login do cliente, sem `INSERT`, `UPDATE` nem `DELETE` (exceção da ADR-012 estendida, CR-008)
+- Então quem confere usuário e senha é o Registry, pela **API interna do Registry**, autenticada com o token de serviço `service:auth` (CR-011, ADR-025), e o hash da senha não sai dele (CR-011)
 
 ### Cenário: segredo de serviço fora do repositório
 - Dado o repositório do Mekano-Serverless e o ambiente implantado

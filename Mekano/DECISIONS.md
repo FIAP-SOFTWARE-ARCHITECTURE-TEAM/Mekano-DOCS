@@ -101,6 +101,8 @@
 
 ## ADR-012: A função de login lê o banco do Registry
 
+> **Substituída pela ADR-025 em 22/12/2026.**
+
 **Status:** Accepted
 **Date:** 19/12/2026
 **Decider:** victor-souza-dev
@@ -215,3 +217,12 @@
 **Context:** O review do Billing (21/12/2026) mostrou que o aviso de reembolso do Mercado Pago (status `refunded`) falhava com erro e nunca chegava ao Billing, porque o pedido só aceita ser estornado a partir de PAGO. Relacionada à RN-004 e à RN-026.
 **Decision:** Quando o gateway informa `refunded` para um pedido PAGO, o Billing marca o pedido como ESTORNADO e emite `PagamentoEstornado`, de forma idempotente. Se o pedido ainda não estava pago, o aviso é ignorado com log, sem erro e sem desfazer a transação. O aviso nunca falha por esse motivo.
 **Consequences:** Um reembolso feito direto no painel do Mercado Pago passa a refletir no Billing e na OS. O comportamento complementa a RN-004 sem alterá-la, por isso não exige CR.
+
+## ADR-025: O login consulta o Registry por API
+
+**Status:** Accepted
+**Date:** 22/12/2026
+**Decider:** victor-souza-dev
+**Context:** A ADR-012 permitia que a função de login lesse o banco do Registry. A fase 4 proíbe o acesso de um serviço ao banco de outro. CR-011.
+**Decision:** A função de login usa rotas internas do Registry: `POST /internal/auth/clientes/consulta` e `POST /internal/auth/equipe/verificacao`, aceitas só com o perfil `service:auth`. O CPF vai no corpo, nunca na URL. A conferência da senha da equipe acontece no Registry. Se o Registry estiver indisponível, o login responde 503. Substitui a ADR-012 e ajusta as ADR-018 e ADR-020 quanto à forma de leitura.
+**Consequences:** A exceção de banco compartilhado deixa de existir e o usuário de banco somente leitura não é mais necessário. O login passa a depender do Registry no ar, e a função precisa alcançar o Registry pela rede.

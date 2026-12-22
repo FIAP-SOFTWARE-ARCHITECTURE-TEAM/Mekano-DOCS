@@ -97,3 +97,5 @@ Consulta por identificador **não** devolve 404 para registro inativo no Registr
 | ERR-081 | Registry | perfil | Somente o administrador cadastra usuários da equipe (**código proposto**, CR-008) | RN-063 | 403 |
 
 **Função de login (RN-062, RN-063, RN-064, CR-007, CR-008):** as respostas de erro da função de login do Mekano-Serverless (`400 CPF_REQUIRED`, `CPF_INVALID`, `INVALID_JSON` e, **propostos**, os de equipe e de serviço; `401 AUTHENTICATION_FAILED`, uniforme para usuário, senha, identificador ou segredo inválidos; `500 INTERNAL_ERROR`) têm formato próprio, pertencem à função e **não** entram neste catálogo (`API_CONTRACTS.md` §10). **Exceção da CR-008:** o bloqueio por tentativas (RN-064) foi catalogado como **ERR-079** (proposto), a pedido do operador; ERR-018, ERR-080 e ERR-081 são do cadastro de usuários da equipe no Registry (RN-063, propostos). Nenhum ERR novo foi criado pela CR-007. Os serviços respondem `ERR-070` e `ERR-071` ao validar o token de cliente, de equipe ou de serviço.
+
+A função de login também responde **503** `SERVICE_UNAVAILABLE` quando o Registry está indisponível (CR-011, `API_CONTRACTS.md` §10.2).

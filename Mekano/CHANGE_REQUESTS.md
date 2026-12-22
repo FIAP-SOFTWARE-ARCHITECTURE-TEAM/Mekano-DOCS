@@ -129,3 +129,16 @@
 **Justificativa:** achados da revisão do Billing (onda 5) em 20/12/2026, aprovados pelo operador.
 **Downstreams afetados:** API_CONTRACTS, ARCHITECTURE, ACCEPTANCE_CRITERIA, TRACEABILITY, analysis/ e delivery/ das RN-004 e RN-016, e o código do Billing.
 **Aprovação:** victor-souza-dev, 20/12/2026.
+
+## CR-011 — Login consulta o Registry por API, sem acessar o banco dele
+> state: approved
+
+**Data:** 22/12/2026
+**Solicitante:** victor-souza-dev
+**RN afetada:** RN-062, RN-063
+**Origem:** requisito-mal-capturado
+**Impacto visual:** não
+**Descrição:** A função de login deixa de ler o banco do Registry. Ela consulta o cliente por CPF e confere o usuário e a senha da equipe por rotas internas do Registry, autenticada com um token de serviço `service:auth` assinado por ela mesma. A senha da equipe é conferida no Registry, e o hash não sai dele.
+**Justificativa:** o enunciado da fase 4 proíbe um serviço acessar diretamente o banco de outro.
+**Downstreams afetados:** API_CONTRACTS, SECURITY, ARCHITECTURE, DATA_MODEL, ACCEPTANCE_CRITERIA, código do Registry e do Mekano-Serverless.
+**Aprovação:** victor-souza-dev, 22/12/2026.

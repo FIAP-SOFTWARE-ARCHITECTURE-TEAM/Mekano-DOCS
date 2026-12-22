@@ -159,6 +159,8 @@ Fonte: Registry §3 @2305a99. Cada recurso (`clientes`, `veiculos`, `pecas`, `se
 | 4.9 | `POST /pecas`, `POST /servicos` | RN-021 | 201; 400 se `valorUnitario <= 0` | existente |
 | 4.10 | `POST /internal/pecas/batch` `{pecaUuids[1..100]}` | RN-043 | 200 `{pecas[{uuid, codigo, descricao, valorUnitario, isActive}], naoEncontradas[]}`; token `service:supplies-purchase` | existente |
 | 4.11 | `POST /usuarios-equipe` `{usuario, nome, senha, perfil}` (**rota e campos propostos**, CR-008) | RN-063, RN-046 | 201 `{uuid, usuario, nome, perfil, isActive}` (**nunca devolve a senha nem o hash**); 400 (campo ausente ou fora do formato, `perfil` fora de `recepcionista`, `mecanico`, `almoxarife` e `administrador`: ERR-018, proposto); **409** (usuário já existe entre os ativos: ERR-080, proposto); **403** (só o **administrador** cadastra: ERR-081, proposto). A senha chega em claro só neste request (TLS), é guardada **só como hash** (`DATA_MODEL.md` §2.3.5) e nunca vai para log. O **primeiro administrador não passa por este endpoint**: nasce do seed do Registry (ADR-003). Troca de senha, edição, inativação e listagem de usuários da equipe **não foram decididas** (`ARCHITECTURE.md` §9.3) | novo |
+| 4.12 | `POST /internal/auth/clientes/consulta` `{cpf}` | RN-062 | 200 `{uuid, nome, ativo, perfil}`, 400, 401, 403, 404 (CPF sem cadastro). Só o perfil `service:auth` | novo (CR-011) |
+| 4.13 | `POST /internal/auth/equipe/verificacao` `{usuario, senha}` | RN-063 | 200 `{uuid, nome, perfil}`, 400, 401 (usuário inexistente, inativo ou senha errada, sem distinguir), 403. Só o perfil `service:auth`; o hash da senha nunca é devolvido | novo (CR-011) |
 
 **Perfil do cliente (RN-062, CR-008):** o cadastro do cliente (4.1, 4.2) **não aceita nem devolve perfil**: o perfil do cliente no token é só `cliente`, valor único e **não editável**; não existe endpoint de alteração de perfil.
 
@@ -278,7 +280,7 @@ Ponto **proposto** (não decidido): os textos acima são sugestão. O reenvio (3
 | Billing para Mercado Pago | Orders API (POS pré-cadastrado) e webhook | credencial `MERCADO_PAGO_ACCESS_TOKEN` em segredo | RN-022, RN-027 | em uso (C-13) |
 | Billing para Evolution API | Envio de WhatsApp ao cliente e à recepção | §6.6; número com DDI `55` acrescentado ao enviar; falha registra, reenvia e alerta sem desfazer o fato de negócio; credencial (URL, chave, instância) em segredo; número da recepção em configuração do Billing; a API é implantada pelo repositório do Billing, instância `mekano` (`ARCHITECTURE.md` §6.2, CR-007) | RN-028, RN-024, RN-061 | novo |
 | Supplies para `os-inbound.fifo` | `SendMessage` de `ReservaPecasRecusada` (proposto) | §6.4; via outbox do Supplies | RN-043 | novo |
-| Função de login (Mekano-Serverless) para Registry | **leitura direta do banco** (não é REST) | ADR-012, ADR-018; credencial somente leitura; lê UUID, CPF, nome, status e perfil (`cliente`, valor único) do cadastro de clientes (`DATA_MODEL.md` §2.3.4) e, no login da equipe, as colunas de login de `usuarios_equipe` (§2.3.5; **exceção estendida pela CR-008**, mesma credencial) | RN-062, RN-063 | alterado: hoje lê o banco do monólito pela view `auth_customer_view` (D-61) |
+| Função de login (Mekano-Serverless) para Registry | **REST interno** (rotas 4.12 e 4.13), token `service:auth` | ADR-025, CR-011; CPF e senha no corpo; Registry indisponível resulta em 503 no login | RN-062, RN-063 | alterado |
 | Função de login (Mekano-Serverless) para sua tabela de tentativas | DynamoDB `login_tentativas` (**proposto**; não é REST) | Registra tentativas erradas e bloqueios por CPF ou usuário e por origem (`DATA_MODEL.md` §2.6, RN-064) | RN-064 | novo |
 
 Falha parcial na reserva (RN-010): o Supplies aplica o pedido de reserva em **uma transação** (tudo ou nada), de modo que a falha de um item desfaz os anteriores. A reserva sem saldo não é falha: fica pendente (RN-011).
@@ -361,12 +363,14 @@ A função de login **está no escopo** (ADR-017). O repositório canônico é o
 | Response 429 (**proposto**, RN-064) | `{"error": "TOO_MANY_ATTEMPTS", "retry_after_seconds": <n>, "request_id": "..."}` com cabeçalho `Retry-After`: CPF ou origem **bloqueado** por 15 minutos após 5 tentativas erradas (§10.4; ERR-079). Vale **mesmo com o CPF correto** durante o bloqueio |
 | Response 500 | `{"error": "INTERNAL_ERROR", "request_id": "..."}` (inclui falta de configuração do banco) |
 | Cabeçalhos | `cache-control: no-store` em toda resposta |
-| Leitura | Cadastro de clientes do banco do Registry (UUID, CPF, nome, status e **perfil**), **leitura direta e credencial somente leitura** (ADR-012, ADR-018; `DATA_MODEL.md` §2.3.4); cliente ativo = status `ATIVO` ou `ACTIVE`. **O perfil do cliente é só `cliente`, valor único e não editável** (RN-062, CR-008): o claim `groups` do token é sempre `["cliente"]` (`SECURITY.md` §1.1); a coluna `PERFIS` do Registry tem CHECK de valor único e não há API de alteração |
+| Leitura | Cliente consultado pela **API interna do Registry**, autenticada com o token de serviço `service:auth` (CR-011, ADR-025), rota 4.12; cliente ativo = `ativo` verdadeiro. **O perfil do cliente é só `cliente`, valor único e não editável** (RN-062, CR-008): o claim `groups` do token é sempre `["cliente"]` (`SECURITY.md` §1.1) |
 | Estado (HEAD `Mekano-Serverless @ e1d22b8`) | existente; diverge do alvo em banco lido, fonte dos dados e credencial (`SECURITY.md` §1.3) |
 
 Os códigos de erro `400`, `401` e `500` pertencem à função de login e **não** entram no `ERROR_CATALOG.md`. **Exceção (CR-008):** o bloqueio por tentativas (`429`, RN-064) foi catalogado como **ERR-079** (proposto).
 
 ### 10.2 Tokens de equipe e de serviço (RN-063)
+
+**Registry indisponível (CR-011, ADR-025):** nos logins de cliente e de equipe, se o Registry não responder, demorar ou responder fora do esperado, a função devolve **503** `{"error": "SERVICE_UNAVAILABLE", "request_id": "..."}` e **não conta tentativa** (RN-064). O Registry marca os seus 404 e 401 de negócio nas rotas 4.12 e 4.13 com o cabeçalho `X-Mekano-Auth-Result`; sem o cabeçalho, a resposta é tratada como 503, para que token recusado ou URL errada não bloqueiem usuários. O identificador `auth` é reservado e não obtém token de serviço.
 
 A **mesma função** emite os tokens da equipe (mecânico, recepção, almoxarife e administrador) e os de serviço, com a mesma chave e o mesmo emissor. **Decidido na CR-007 (PEND-009):** a equipe entra com **usuário e senha cadastrados no Registry**, e cada serviço com **identificador e segredo guardados no Secrets Manager**. Não foi decidido o desenho das rotas nem dos campos; **tudo na tabela abaixo é proposto**. No código atual a função não emite esses tokens.
 
@@ -382,7 +386,7 @@ A **mesma função** emite os tokens da equipe (mecânico, recepção, almoxarif
 | Response 429 (**proposto**, RN-064) | `{"error": "TOO_MANY_ATTEMPTS", "retry_after_seconds": <n>, "request_id": "..."}` e `Retry-After`: usuário ou origem bloqueado por 15 minutos (ERR-079) | igual, só por origem |
 | Response 500 | `{"error": "INTERNAL_ERROR", "request_id": "..."}` | igual |
 | Cabeçalhos | `cache-control: no-store` em toda resposta | igual |
-| Fonte da credencial | Tabela `usuarios_equipe` do banco do Registry (**leitura direta pela função, com a mesma credencial somente leitura do cliente**, exceção da ADR-012 estendida na CR-008; senha só como hash; `DATA_MODEL.md` §2.3.5). Cadastro pelo administrador, rota 4.11; primeiro administrador no seed (ADR-003) | Secrets Manager (um segredo por serviço, nome proposto; `SECURITY.md` §1.2) |
+| Fonte da credencial | Conferida pelo Registry, rota 4.13 (CR-011); senha guardada só como hash (`DATA_MODEL.md` §2.3.5). Cadastro pelo administrador, rota 4.11; primeiro administrador no seed (ADR-003) | Secrets Manager (um segredo por serviço, nome proposto; `SECURITY.md` §1.2) |
 | Log | Usuário, senha e token nunca vão para log | Identificador, segredo e token nunca vão para log |
 
 O uso do mesmo caminho `POST /auth/token` com um campo discriminador, em vez de duas rotas, também seria compatível com o requisito; fica a escolha da task (proposto). Como no login do cliente (§10.1), esses códigos de erro pertencem à função de login e **não** entram no `ERROR_CATALOG.md` (salvo o ERR-079). O limite de tentativas está na §10.4 (RN-064, CR-008) e o cadastro dos usuários da equipe é a rota 4.11 (Registry, **proposta**; RN-063, CR-008).

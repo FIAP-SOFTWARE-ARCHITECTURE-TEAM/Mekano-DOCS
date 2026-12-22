@@ -3,7 +3,7 @@
 > **Derived from:** REQUIREMENTS.md (RN-001 a RN-064, CR-001, CR-002, CR-003, CR-004, CR-005, CR-006, CR-007, CR-008), DECISIONS.md (ADR-005, ADR-007, ADR-009, ADR-012, ADR-016, ADR-017, ADR-018, ADR-019, ADR-020, ADR-021; a ADR-015 foi substituída pela ADR-016; a ADR-018 é ajustada pela ADR-020, cujo ponto dos perfis a RN-062 (CR-008) volta a fixar em `cliente`; a ADR-019 é ajustada pela ADR-021), `reverse/<BC>/REVERSE_REPORT_*` §2 e `reverse/DIVERGENCIAS_CONSOLIDADO.md`.
 > **Last updated:** 20/12/2026 (CR-008)
 
-O Mekano é **um produto único** com 5 microsserviços (OS, Billing, Execution, Registry, Supplies). O monólito `Mekano-API` é o legado substituído e **não tem modelo aqui**, pois ADR-005 proíbe migração de dados. Cada serviço tem banco próprio e nenhum acessa o banco de outro (RN-051). A única exceção consciente é a função de login por CPF (Mekano-Serverless, no escopo, ADR-017), que lê `clientes` do Registry com credencial somente leitura, limitada às colunas UUID, CPF, nome, status e perfil (ADR-012, ADR-016, ADR-018; §2.3.4) e, no login da equipe, às colunas de login da tabela `usuarios_equipe` (RN-063; §2.3.5). **Decidido na CR-008:** a exceção da ADR-012 **se estende a `usuarios_equipe`**, com a **mesma credencial somente leitura**. As **tentativas de login** (RN-064) não ficam no banco do Registry, porque a credencial dele não escreve: o alvo **proposto** é uma tabela própria da função, em DynamoDB (§2.6).
+O Mekano é **um produto único** com 5 microsserviços (OS, Billing, Execution, Registry, Supplies). O monólito `Mekano-API` é o legado substituído e **não tem modelo aqui**, pois ADR-005 proíbe migração de dados. Cada serviço tem banco próprio e nenhum acessa o banco de outro (RN-051). Não há exceção: a função de login consulta o Registry por API (CR-011, ADR-025).
 
 ## 0. Convenções
 
@@ -500,7 +500,7 @@ A consulta por identificador devolve o registro **inclusive inativo**, com `IS_A
 
 #### 2.3.4 Leitura do login sobre `clientes` (RN-062; ADR-012, ADR-018, ADR-020) — sem tabela nova; coluna de perfis proposta
 
-A função de login do Mekano-Serverless **lê** o cadastro de clientes do banco do Registry, com credencial **somente leitura** e `SELECT` limitado às colunas abaixo. **Não se cria tabela nem view de login**: a leitura usa a tabela `clientes`, que **ganha a coluna de perfis** (proposta, §2.3.1).
+**CR-011 (ADR-025):** a função de login **não lê o banco**. O Registry responde às rotas internas 4.12 e 4.13 com os dados abaixo; o usuário de banco somente leitura deixa de existir. A tabela `clientes` **ganha a coluna de perfis** (§2.3.1).
 
 | Coluna lida | Uso no login | Código atual (campo da view `auth_customer_view`) |
 |---|---|---|

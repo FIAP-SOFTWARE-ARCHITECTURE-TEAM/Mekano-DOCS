@@ -1,5 +1,16 @@
 # Change History
 
+## 22/12/2026 — Login por API do Registry (CR-011)
+
+### Added
+- CR-011, ADR-025 e as rotas 4.12 e 4.13.
+
+### Changed
+- RN-062 e RN-063: o login não acessa mais o banco do Registry.
+
+### Removed
+- Exceção de banco compartilhado (ADR-012).
+
 ## 21/12/2026 — Reembolso do gateway e métricas
 
 ### Added

@@ -301,6 +301,8 @@ Quando o orçamento é gerado, aprovado ou expira, ou quando o pagamento é conf
 
 > Detalhada pela CR-008 em 19/12/2026.
 
+> Alterada pela CR-011 em 22/12/2026: o cliente é consultado pela **API interna do Registry**, autenticada com o token de serviço `service:auth` (CR-011, ADR-025), sem acesso ao banco do Registry.
+
 > Detalhada pela CR-007 em 19/12/2026.
 
 > Detalhada pela CR-005 em 19/12/2026.
@@ -568,7 +570,7 @@ Quando o cliente informa um CPF ativo, a função de login do Mekano-Serverless 
 ## RN-063 — Tokens de equipe e de serviço
 > state: draft
 
-A função de login do Mekano-Serverless deve emitir também os tokens da equipe (mecânico, recepção, almoxarife e administrador) e os tokens de serviço entre os serviços, com a mesma chave e o mesmo emissor dos tokens de cliente. A equipe deve entrar com usuário e senha cadastrados no Registry, e cada serviço com um identificador e um segredo guardados no Secrets Manager. O administrador deve cadastrar os usuários da equipe, o primeiro administrador nasce do seed (ADR-003), e a função de login lê a tabela de usuários da equipe no banco do Registry com a mesma credencial somente leitura. _(confirmada pelo operador em 19/12/2026; padrão ubiquitous)_
+A função de login do Mekano-Serverless deve emitir também os tokens da equipe (mecânico, recepção, almoxarife e administrador) e os tokens de serviço entre os serviços, com a mesma chave e o mesmo emissor dos tokens de cliente. A equipe deve entrar com usuário e senha cadastrados no Registry, e cada serviço com um identificador e um segredo guardados no Secrets Manager. O administrador deve cadastrar os usuários da equipe, o primeiro administrador nasce do seed (ADR-003), e a função de login confere o usuário e a senha pela **API interna do Registry**, autenticada com o token de serviço `service:auth` (CR-011, ADR-025), sem acessar o banco do Registry. _(confirmada pelo operador em 19/12/2026; padrão ubiquitous)_
 
 > Detalhada pela CR-008 em 19/12/2026.
 
@@ -684,7 +686,7 @@ A definir na tradução técnica (`specs/DATA_MODEL.md`), com base em `reverse/`
 | NoSQL | Execution em DynamoDB (ADR-009) | Domínio por chave |
 | Saga | Coreografada (ADR-010) | Já adotada pela OS e Execution |
 | Observabilidade | Prometheus e Grafana (ADR-011) | Equivalente |
-| Busca de cliente pela função de login | A função lê o banco do Registry (ADR-012) | Exceção à regra de banco próprio, porque a função é externa |
+| Busca de cliente pela função de login | A função consulta a API interna do Registry (ADR-025, CR-011) | Nenhum serviço acessa o banco de outro |
 | Nota fiscal de serviço | Fora do escopo (ADR-013) | Só aparece no mapa de processos |
 | Estoque mínimo | Abaixo do mínimo, não "atinge ou abaixo" (ADR-014) | Mantém a RN-038 |
 
@@ -702,7 +704,7 @@ A definir na tradução técnica (`specs/DATA_MODEL.md`), com base em `reverse/`
 ## PEND-002 — Busca de cliente por CPF
 > state: resolved
 
-**Fechada como decisão (ADR-012) em 19/12/2026.** A função de login lê o banco do Registry. (origem: BC Registry, pend. 013)
+**Fechada como decisão (ADR-012) em 19/12/2026.** A função de login lê o banco do Registry. (origem: BC Registry, pend. 013) **Alterada pela CR-011 (ADR-025): a função passa a usar a API do Registry.**
 
 ## PEND-003 — Reversão da finalização versus Saga
 > state: resolved
