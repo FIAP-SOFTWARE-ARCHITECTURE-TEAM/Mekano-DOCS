@@ -17,7 +17,7 @@ Estado atual (HEAD congelado): **nenhum endpoint dos 5 microsserviços exige aut
 | Assinatura HMAC-SHA256 (`x-signature`) | Mercado Pago | Único endpoint sem JWT: `POST /api/v4/mercado-pago/webhooks`. Assinatura ausente ou inválida é recusada com 401 (RN-027); hoje a verificação é opcional |
 | Credencial de banco somente leitura | Postgres do Registry | Função de login, `SELECT` **só em UUID, CPF, nome, status e perfil** do cadastro de clientes (ADR-012, ADR-018) e, para o login da equipe, **só nas colunas de login da tabela de usuários da equipe** (`DATA_MODEL.md` §2.3.5). **A exceção da ADR-012 se estende a essa tabela, com a mesma credencial somente leitura (decidido na CR-008, RN-063).** Sem acesso a `TELEFONE`, `EMAIL` nem às demais colunas. Sem `INSERT`, `UPDATE`, `DELETE` nem acesso a outras tabelas (o contador de tentativas fica em tabela própria da função, não no Registry: §1.4). **Hoje:** a credencial vem de GitHub Secrets e é gravada em texto na configuração da Lambda, sem prova de usuário somente leitura (§1.3) |
 
-Validação do JWT em cada serviço (chave pública compartilhada: no alvo, a guardada em Secrets Manager e provisionada pelo repositório do emissor, o Mekano-Serverless, já que o `mekano-shared-infra` é só referência, ADR-019; no monólito, Secret K8s), sem autenticação "proativa" implícita; `/q/health/**` fica aberto às sondas do Kubernetes.
+Validação do JWT em cada serviço (chave pública compartilhada: no alvo, a guardada em Secrets Manager e provisionada pelo repositório do emissor, o Mekano-Serverless, já que o `mekano-shared-infra` é só referência, ADR-019; no monólito, Secret K8s), sem autenticação "proativa" implícita; `/q/health/**` fica aberto às sondas do Kubernetes. **Exceção (21/12/2026):** `/q/metrics` também fica aberto dentro do cluster, porque o coletor do Prometheus não envia token; ele não é exposto fora do cluster. `/q/openapi` e o Swagger ficam só em dev e teste.
 
 ### 1.1 Contrato do token JWT (RN-062, RN-063; ADR-017)
 
@@ -25,7 +25,7 @@ Os claims são os que o **código do Mekano-Serverless já emite** (`reverse/Ser
 
 | Item | Valor |
 |---|---|
-| Assinatura | Ed25519 (`alg` = `EdDSA`, `typ` = `JWT`, `kid` padrão `mekano-ed25519-01`); chave privada em PEM PKCS8 recebida em Base64 por variável de ambiente da função |
+| Assinatura | Ed25519 (`alg` = `EdDSA`, `typ` = `JWT`, `kid` padrão `mekano-ed25519-01`); chave privada em PEM PKCS8 lida do **Secrets Manager** (`mekano/<env>/auth/jwt-private-key`, cache de 300 s) pela função, e não mais por variável de ambiente |
 | `iss` e `aud` | `mekano-api` nos dois |
 | `sub` | UUID do cliente |
 | `name` | Nome do cliente (dado pessoal no token, que viaja em cabeçalho; ADR-018) |
@@ -227,6 +227,7 @@ Sem checklist LGPD (ADR-007); `PROJECT_CHARTER.md` mantém `compliance: false`. 
 | Infraestrutura do monólito com `destroy` | Informativo | ADR-002 |
 | PII em claro e endpoints sem autenticação no Registry | Autenticação por perfil resolve o acesso; sem LGPD | ADR-007 |
 | Função de login lendo o banco do Registry | Exceção à regra de banco próprio, limitada a UUID, CPF, nome, status e perfil do cliente e às colunas de login de `usuarios_equipe` (**exceção estendida pela CR-008**, mesma credencial somente leitura); mudança de esquema de cliente ou de equipe a afeta. **Hoje** a função lê outro banco (RDS do monólito) e a credencial não é comprovadamente somente leitura (§1.3) | ADR-012, ADR-018, CR-008; D-60, D-61 |
+| Endpoint público do EKS aberto a 0.0.0.0/0 (o deploy pelo GitHub Actions precisa alcançar o cluster) | **Risco aceito** (projeto acadêmico, sem dados reais); o acesso segue protegido pela autenticação do EKS (IAM e access entries). Reavaliar se algum dado real for usado | ADR-022, CR-009 |
 | Nome do cliente dentro do JWT | **Aceito** (dado fictício) | ADR-018, ADR-007 |
 | Login sem limite de tentativas nem proteção contra enumeração por tempo | **Resolvido (RN-064, CR-008):** 5 tentativas erradas, bloqueio de 15 minutos, por CPF ou usuário e por origem (§1.4). **Riscos residuais propostos:** bloqueio por origem agrupa clientes atrás do mesmo NAT; bloqueio por CPF permite negar o login de um cliente ao digitar o CPF dele (aceitos pelo desenho da regra) | RN-064; `reverse/Serverless/` |
 | Role OIDC do `mekano-shared-infra` com `AdministratorAccess`, usada por 6 repositórios e com confiança em qualquer ref (`repo:org/repo:*`) | **Não decidido** (risco de privilégio excessivo). Com o `mekano-shared-infra` só de referência (ADR-019, PEND-010), a role não é herdada: cada repositório de serviço cria a sua role OIDC (com a rede e o cluster compartilhados criados pelo repositório da OS, o deploy dos outros 4 serviços no cluster usa a role do próprio repositório, ADR-021), e o escopo mínimo (por repositório e por ref) deve ser definido nas tasks de infraestrutura | `reverse/SharedInfra/` (CAND-SHI-013, H-07); RN-055; ADR-019 |

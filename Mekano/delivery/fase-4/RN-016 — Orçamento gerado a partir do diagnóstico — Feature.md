@@ -120,6 +120,7 @@ Evento OrcamentoGerado
 
 **Acceptance Criteria:**
 - **diagnóstico finalizado:** Dado um diagnóstico finalizado com 1 serviço e 2 peças, Quando o Billing consome `DiagnosticoFinalizado`, Então é criado um orçamento Pendente com os 3 itens e seus valores unitários e o evento `OrcamentoGerado` é publicado
+- **orçamento criado por requisição manual (CR-010):** Dado uma OS existente, Quando o orçamento é criado por requisição manual para essa OS, Então o Billing obtém o cliente da OS, e o aviso ao cliente (RN-028) pode ser enviado
 
 **Dependencies:** RN-016-1, RN-016-2
 

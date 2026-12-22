@@ -22,6 +22,8 @@ Situação no HEAD (ARCHITECTURE §6 e §7): OS e Billing têm cd.yml e k8s/; Re
 |---|---|---|
 | 1 | Terraform por serviço com bancos e filas próprios | RN-050; RN-051; ARCHITECTURE §7 |
 | 2 | Imagem no GHCR e Kustomize por serviço | ARCHITECTURE §1 |
+| 3 | Os outros serviços descobrem a rede e o cluster da OS por tags e nomes (VPC `mekano-vpc`, sub-redes `internal-elb` e `elb`, cluster `mekano-eks`), sem SSM | CR-009; ARCHITECTURE §7 |
+| 4 | Ambiente único na AWS, sem sufixo de ambiente nos nomes | ADR-023 |
 
 ## Contracts and Tables Involved
 
@@ -39,6 +41,8 @@ Situação no HEAD (ARCHITECTURE §6 e §7): OS e Billing têm cd.yml e k8s/; Re
 
 - A infraestrutura do monólito é desligada de propósito (ADR-002).
 - Senha padrão do banco no perfil prod do Execution deve ser corrigida (SECURITY §6).
+
+- **Risco aceito (CR-009, ADR-022):** o endpoint público do EKS fica aberto a 0.0.0.0/0, porque o deploy pelo GitHub Actions precisa alcançá-lo; reavaliar se algum dado real for usado. Ambiente único (ADR-023): não há separação entre dev e prod.
 
 ## NFRs
 

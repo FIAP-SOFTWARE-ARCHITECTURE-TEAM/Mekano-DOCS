@@ -1,5 +1,52 @@
 # Change History
 
+## 21/12/2026 — Reembolso do gateway e métricas
+
+### Added
+- ADR-024: reembolso informado pelo Mercado Pago é registrado como estorno.
+
+### Changed
+- SECURITY §1: exceção para /q/metrics dentro do cluster; /q/openapi só em dev e teste.
+- DATA_MODEL §2.5.1: atributo FINALIZACAO_EVENT_ID do Execution.
+- Features RN-004-2 e RN-016-3: critérios da CR-010.
+
+### Removed
+- Nenhuma.
+
+## 20/12/2026 — Estorno manual e cliente no orçamento (CR-010)
+
+### Added
+- CR-010.
+
+### Changed
+- RN-004: estorno manual gera evento e alerta à recepção.
+- RN-016: orçamento manual obtém o cliente da OS.
+
+### Removed
+- Nenhuma.
+
+## 20/12/2026 — Descoberta por tags e nomes (CR-009)
+
+### Added
+- CR-009.
+
+### Changed
+- RN-050: descoberta da rede e do cluster por tags e nomes, ambiente único e risco do endpoint (ADR-022, ADR-023).
+
+### Removed
+- Nenhuma.
+
+## 20/12/2026 — Decisões da infraestrutura compartilhada
+
+### Added
+- ADR-022 (endpoint público do EKS aberto, risco aceito) e ADR-023 (ambiente único na AWS).
+
+### Changed
+- Nenhuma.
+
+### Removed
+- Nenhuma.
+
 ## 20/12/2026 — Charter confirmado
 
 ### Added

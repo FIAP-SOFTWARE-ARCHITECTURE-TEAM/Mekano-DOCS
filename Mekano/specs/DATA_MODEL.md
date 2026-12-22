@@ -615,6 +615,7 @@ Fonte: modelo relacional atual `reverse/Execution/REVERSE_REPORT_2026-12-17-2350
 | ENTROU_EM, DIAGNOSTICO_INICIADO_EM, DIAGNOSTICO_FINALIZADO_EM, REPARO_INICIADO_EM, FINALIZACAO_SOLICITADA_EM, FINALIZADA_EM, CANCELADA_EM | S (ISO-8601 UTC) | Carimbos. O tempo pausado **fica incluído** no tempo médio (RN-057) |
 | FILA_STATUS | S | Presente **só enquanto a OS está na fila** (ausente em `FINALIZACAO_SOLICITADA`, `FALHA_FINALIZACAO`, `FINALIZADA`, `CANCELADA` e entregue; RN-013, CR-007): `EM_EXECUCAO`, `AGUARDANDO_EXECUCAO`, `AGUARDANDO_APROVACAO`, `EM_DIAGNOSTICO`, `RECEBIDA` (RN-013) |
 | FILA_ORDEM | S | `<PRIORIDADE_ORDEM>#ENTROU_EM#OS_UUID`: prioridade, depois a mais antiga primeiro. `PRIORIDADE_ORDEM` é um dígito escolhido para que a ordem crescente da chave dê a ordem da RN-013: como **9 é a mais alta** (CR-007), `PRIORIDADE_ORDEM = 9 - PRIORIDADE` (proposto), de modo que a prioridade 9 vem primeiro. Alterar a prioridade (`PATCH /fila/{osUuid}/prioridade`) **regrava** `FILA_ORDEM` |
+| FINALIZACAO_EVENT_ID | S | `eventId` do `ExecucaoFinalizada` da finalização solicitada, **mantido para o reprocessamento reutilizar o mesmo evento** (RN-008) sem varrer o outbox; limpo ao reabrir a execução (RN-014). Atributo acrescentado na implementação da onda 6 (20/12/2026), registrado aqui |
 | VERSION | N | Bloqueio otimista (`ConditionExpression`) |
 | CREATED_AT, UPDATED_AT, CREATED_BY, UPDATED_BY | S | Auditoria; hoje o operador é sempre `system` |
 

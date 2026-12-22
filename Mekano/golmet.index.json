@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated_at": "2026-12-20T03:47:09Z",
+  "generated_at": "2026-12-21T21:54:10Z",
   "workspace": "Mekano",
   "entities": {
     "adr": {
@@ -87,6 +87,18 @@
       "ADR-021": {
         "estado": "proposed",
         "secao_hash": "adc1efd543b483823808d4a1700a7b6ef437e82b01a911e93745529baee0560c"
+      },
+      "ADR-022": {
+        "estado": "proposed",
+        "secao_hash": "e609675b5809ea762cd74a173d2b10c6a3ff60883057a1ea1131f5f11b5353d5"
+      },
+      "ADR-023": {
+        "estado": "proposed",
+        "secao_hash": "e8d4778c79100baab5eb0dd7e99728c0696b4cacdad5a24bc40da98d323fb170"
+      },
+      "ADR-024": {
+        "estado": "proposed",
+        "secao_hash": "88cc4f968a56c0231f3dee3d063edba29438b195cadea040d6b539edb6cc0b72"
       }
     },
     "cand": {},
@@ -127,6 +139,14 @@
       "CR-008": {
         "estado": "pending",
         "secao_hash": "3446cfea96b94a414877d8f17e499eb7c316786ff41dceed482a005bae8503dc"
+      },
+      "CR-009": {
+        "estado": "pending",
+        "secao_hash": "7be951e53a206694abf1a64646778a96668bd7b3c53eb1283226c38d0de00c34"
+      },
+      "CR-010": {
+        "estado": "pending",
+        "secao_hash": "fde0eb0bc7c8505ad226767dac4efa42872b46b35da871fb8f90205883fc8953"
       }
     },
     "feature": {
@@ -858,7 +878,7 @@
       },
       "RN-004": {
         "estado": "draft",
-        "secao_hash": "84686ae6997d6410dc82999fe6e9dcb7362dd8646aaf155127edf1935a8e5026"
+        "secao_hash": "522a9e2da2445ead3e537d955802b2609b22c3ff5be93b6f7622acc55681da07"
       },
       "RN-005": {
         "estado": "draft",
@@ -906,7 +926,7 @@
       },
       "RN-016": {
         "estado": "draft",
-        "secao_hash": "bf0d254a0c783836bfdaff7fd94e86363f68686e46fccc2ab0aaa65284bd79d9"
+        "secao_hash": "4cb707f67342dfe86b08cc1c6b4794769de2445bfa6e7e27ef65f8f30a1b9393"
       },
       "RN-017": {
         "estado": "draft",
@@ -1042,7 +1062,7 @@
       },
       "RN-050": {
         "estado": "draft",
-        "secao_hash": "f3672de0a8064201e0d89d1c2251ae465769d6b84769d1819b2b9886ebbe54ee"
+        "secao_hash": "fd699217632022e3078915d5dd2c6b99e3cba996aa9e55c9daffb9675a145dc6"
       },
       "RN-051": {
         "estado": "draft",
@@ -1297,11 +1317,11 @@
     }
   },
   "counts": {
-    "adr": 21,
-    "adr_proposed": 21,
+    "adr": 24,
+    "adr_proposed": 24,
     "cand": 0,
-    "cr": 8,
-    "cr_pending": 8,
+    "cr": 10,
+    "cr_pending": 10,
     "feature": 64,
     "feature_draft": 64,
     "features_done": 0,

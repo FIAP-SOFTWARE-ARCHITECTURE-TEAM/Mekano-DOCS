@@ -10,7 +10,7 @@ status: draft
 > **Última verificação:** 20/12/2026
 > **Módulo:** Mekano
 > **Método:** `gm-cr-propagation-guard` sem `gm-scan.mjs` (inexistente nesta instalação) e sem git (o workspace não é repositório): varredura própria por `RN-NNN` em cada artefato derivado, com a data de modificação do arquivo como referência. Presença de ID não prova reflexo do texto; o reflexo do delta das CR-001 a CR-008 foi conferido por leitura em `specs/`, `glossaries/`, `quality/`, `analysis/` e `delivery/fase-4/`.
-> **CRs ativas:** 8 (CR-001 a CR-008, todas `approved`; nenhuma `implemented`). Todas datadas de 19/12/2026 e aprovadas por victor-souza-dev na mesma data. Todos os artefatos derivados foram modificados em 20/12/2026 (depois da aprovação).
+> **CRs ativas:** 10 (CR-001 a CR-010, todas `approved`; nenhuma `implemented`). Todas datadas de 19/12/2026 e aprovadas por victor-souza-dev na mesma data. Todos os artefatos derivados foram modificados em 20/12/2026 (depois da aprovação).
 
 ## Pendentes
 
@@ -30,6 +30,8 @@ status: draft
 | RN-046, RN-056 | CR-006 | API_CONTRACTS, ARCHITECTURE, SECURITY, ACCEPTANCE_CRITERIA, TEST_STRATEGY, TRACEABILITY, DEV_GLOSSARY, analysis, feature | 20/12/2026 | 20/12/2026 |
 | RN-013, RN-028, RN-050, RN-052, RN-053, RN-062, RN-063 | CR-007 | DATA_MODEL, API_CONTRACTS, ERROR_CATALOG, ARCHITECTURE, SECURITY, ACCEPTANCE_CRITERIA, TEST_STRATEGY, TRACEABILITY, glossários, analysis, feature | 20/12/2026 | 20/12/2026 |
 | RN-028, RN-050, RN-052, RN-056, RN-062, RN-063, RN-064 | CR-008 | DATA_MODEL, API_CONTRACTS, ERROR_CATALOG, ARCHITECTURE, SECURITY, ACCEPTANCE_CRITERIA, TEST_STRATEGY, DEFINITION_OF_DONE, TRACEABILITY, VALIDATION_REPORT, glossários (DEV, BUSINESS, USER), analysis e feature das 7 RNs (RN-064 criada nesta passada) | 20/12/2026 | 20/12/2026 |
+| RN-050 | CR-009 | ARCHITECTURE, SECURITY, TRACEABILITY, analysis, feature | 20/12/2026 | 20/12/2026 |
+| RN-004, RN-016 | CR-010 | ACCEPTANCE_CRITERIA, TRACEABILITY | 20/12/2026 | 20/12/2026 |
 
 ### Cobertura por RN afetada (presença do ID: DM, API, ERR, ARQ, SEG, AC, TEST_STRATEGY, TRACEABILITY, glossário DEV, glossário BUSINESS, análise, feature)
 

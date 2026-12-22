@@ -44,3 +44,5 @@ No HEAD o orçamento é criado só por REST e o Billing não consome Diagnostico
 | Scalability | N/A | N/A |
 | Reliability | Entrega at-least-once; consumo idempotente por eventId na mesma transação (API_CONTRACTS.md §6.1) | Teste de reentrega do mesmo eventId |
 | Observability | Falha definitiva gera alerta e métrica (RN-048); log JSON com X-Correlation-Id | Teste de outbox FAILED/DLQ e inspeção de log |
+
+- **Decisão (CR-010, 20/12/2026):** orçamento criado por requisição manual obtém o cliente pela OS, para o aviso por WhatsApp (RN-028) ser enviado (ver ACCEPTANCE_CRITERIA).

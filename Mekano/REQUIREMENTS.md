@@ -95,7 +95,9 @@ Quando o veículo de uma OS Cancelada é devolvido ao cliente, o sistema deve pe
 ## RN-004 — Compensação ao cancelar em execução
 > state: draft
 
-Quando uma OS Em execução é cancelada, o sistema deve devolver ao estoque as peças reservadas ou consumidas e estornar a cobrança já paga. _(confirmada pelo operador em 18/12/2026; padrão event)_
+Quando uma OS Em execução é cancelada, o sistema deve devolver ao estoque as peças reservadas ou consumidas e estornar a cobrança já paga. Se o pagamento foi confirmado manualmente, o Billing deve emitir o evento de estorno e gerar alerta para a recepção realizar o estorno manual (RN-048). _(confirmada pelo operador em 18/12/2026; padrão event)_
+
+> Detalhada pela CR-010 em 20/12/2026.
 
 > Promovida do pend. 003 (BC legado) em 19/12/2026.
 
@@ -199,7 +201,9 @@ A pausa e a retomada da execução devem ser controladas somente pelo serviço d
 ## RN-016 — Orçamento gerado a partir do diagnóstico
 > state: draft
 
-Quando o diagnóstico é finalizado, o Billing deve gerar o orçamento com os serviços e peças do diagnóstico e seus valores unitários. _(confirmada pelo operador em 18/12/2026; padrão event)_
+Quando o diagnóstico é finalizado, o Billing deve gerar o orçamento com os serviços e peças do diagnóstico e seus valores unitários. Quando o orçamento é criado por requisição manual para uma OS, o Billing deve obter o cliente da OS, para que o aviso ao cliente (RN-028) seja enviado. _(confirmada pelo operador em 18/12/2026; padrão event)_
+
+> Detalhada pela CR-010 em 20/12/2026.
 
 > Promovida do pend. 002 (BC Billing) em 19/12/2026.
 
@@ -534,7 +538,7 @@ As transações distribuídas devem seguir Saga coreografada por eventos, com co
 ## RN-050 — Infraestrutura e deploy por serviço
 > state: draft
 
-Cada microsserviço deve ter repositório, infraestrutura (Terraform), manifestos Kubernetes e pipeline de deploy automático próprios. A rede e o cluster são criados pelo repositório da OS e compartilhados: cada serviço faz o deploy nele, com namespace e banco próprios (ADR-021). O mekano-shared-infra e os repositórios de infraestrutura arquivados (Mekano-Infrastructure-K8s e Mekano-Infrastructure-Database) servem só de referência e de histórico. _(confirmada pelo operador em 18/12/2026; padrão ubiquitous)_
+Cada microsserviço deve ter repositório, infraestrutura (Terraform), manifestos Kubernetes e pipeline de deploy automático próprios. A rede e o cluster são criados pelo repositório da OS e compartilhados: cada serviço faz o deploy nele, com namespace e banco próprios (ADR-021). Os outros serviços devem descobrir a rede e o cluster por tags e nomes, sem depender de parâmetros publicados. O produto tem um único ambiente na AWS (ADR-023), e o endpoint público do cluster fica aberto como risco aceito (ADR-022). O mekano-shared-infra e os repositórios de infraestrutura arquivados (Mekano-Infrastructure-K8s e Mekano-Infrastructure-Database) servem só de referência e de histórico. _(confirmada pelo operador em 18/12/2026; padrão ubiquitous)_
 
 > Detalhada pela CR-008 em 19/12/2026.
 

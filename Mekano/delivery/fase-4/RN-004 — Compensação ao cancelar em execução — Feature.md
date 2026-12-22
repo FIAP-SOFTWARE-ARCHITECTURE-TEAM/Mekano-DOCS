@@ -54,6 +54,7 @@ Ao consumir OSCancelada, gerar LIBERACAO das reservas da OS e CREDITO (ORIGEM EX
 
 **Acceptance Criteria:**
 - **peças e cobrança compensadas:** Dado uma OS Em execução com peças reservadas ou consumidas e cobrança paga, Quando a OS é cancelada, Então o Supplies devolve as peças ao estoque e o Billing estorna a cobrança paga
+- **pagamento confirmado manualmente (CR-010):** Dado uma OS Em execução cujo pagamento foi confirmado manualmente, Quando a OS é cancelada, Então o Billing emite o evento de estorno e gera alerta para a recepção realizar o estorno manual
 
 **Dependencies:** — (first task)
 
@@ -71,7 +72,7 @@ Ao consumir OSCancelada, gerar LIBERACAO das reservas da OS e CREDITO (ORIGEM EX
 | **RNs** | RN-004 |
 
 **Description:**
-Ao consumir OSCancelada, cancelar pedidos de pagamento não pagos e estornar o pagamento já confirmado (pedido ESTORNADO), publicando PagamentoEstornado.
+Ao consumir OSCancelada, cancelar pedidos de pagamento não pagos e estornar o pagamento já confirmado (pedido ESTORNADO), publicando PagamentoEstornado. Se o pagamento foi confirmado manualmente, emitir o evento de estorno e gerar alerta para a recepção realizar o estorno manual, em vez de só registrar log (CR-010).
 
 **Reference tables:**
 | Table | Target column | Use |

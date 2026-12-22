@@ -43,3 +43,5 @@ Compensação da Saga (ARCHITECTURE §5.2, linha OSCancelada em execução): Sup
 | Scalability | N/A | N/A |
 | Reliability | Entrega at-least-once; consumo idempotente por eventId na mesma transação (API_CONTRACTS.md §6.1) | Teste de reentrega do mesmo eventId |
 | Observability | Falha definitiva gera alerta e métrica (RN-048); log JSON com X-Correlation-Id | Teste de outbox FAILED/DLQ e inspeção de log |
+
+- **Decisão (CR-010, 20/12/2026):** pagamento confirmado manualmente + OS cancelada: o Billing emite o evento de estorno e gera alerta para a recepção realizar o estorno manual (ver ACCEPTANCE_CRITERIA).

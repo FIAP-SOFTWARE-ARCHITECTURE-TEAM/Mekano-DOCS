@@ -62,6 +62,11 @@ Cenários em Gherkin (Dado, Quando, Então), um bloco por RN, derivados do padr�
 - Quando a OS é cancelada
 - Então o Supplies devolve as peças ao estoque e o Billing estorna a cobrança paga
 
+### Cenário: pagamento confirmado manualmente (CR-010)
+- Dado uma OS Em execução cujo pagamento foi confirmado manualmente
+- Quando a OS é cancelada
+- Então o Billing emite o evento de estorno e gera alerta para a recepção realizar o estorno manual
+
 ## RN-005 — Veículo pertence ao cliente da OS
 
 ### Cenário: veículo de outro cliente
@@ -216,6 +221,11 @@ Cenários em Gherkin (Dado, Quando, Então), um bloco por RN, derivados do padr�
 - Dado um diagnóstico finalizado com 1 serviço e 2 peças
 - Quando o Billing consome `DiagnosticoFinalizado`
 - Então é criado um orçamento Pendente com os 3 itens e seus valores unitários, e o evento `OrcamentoGerado` é publicado
+
+### Cenário: orçamento criado por requisição manual (CR-010)
+- Dado uma OS existente
+- Quando o orçamento é criado por requisição manual para essa OS
+- Então o Billing obtém o cliente da OS, e o aviso ao cliente (RN-028) pode ser enviado
 
 ## RN-017 — Expiração do orçamento em 72 horas
 

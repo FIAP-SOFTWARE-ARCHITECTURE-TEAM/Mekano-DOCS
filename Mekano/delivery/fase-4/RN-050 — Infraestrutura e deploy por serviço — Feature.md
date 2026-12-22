@@ -281,16 +281,18 @@ Verificar que uma alteração aprovada é construída, publicada e implantada pe
 | **RNs** | RN-050 |
 
 **Description:**
-Provisionar em Terraform, no repositório Mekano-OS-Service-API, a **rede** (VPC, sub-redes e grupos de segurança) e o **cluster** (EKS) **compartilhados** pelos 5 serviços, junto com a infraestrutura de aplicação e o banco da própria OS (ADR-021, que ajusta a ADR-019). **Esta é a única task de rede e cluster do produto.** O Terraform expõe o que os outros serviços precisam para o deploy (identificadores da rede, do cluster e do provedor OIDC; forma de publicação a definir na task: saídas, estado remoto ou parâmetros). O `mekano-shared-infra` e os repositórios K8s e Database arquivados servem só de referência para copiar o que for útil.
+Provisionar em Terraform, no repositório Mekano-OS-Service-API, a **rede** (VPC, sub-redes e grupos de segurança) e o **cluster** (EKS) **compartilhados** pelos 5 serviços, junto com a infraestrutura de aplicação e o banco da própria OS (ADR-021, que ajusta a ADR-019). **Esta é a única task de rede e cluster do produto.** Os outros serviços descobrem a rede e o cluster **por tags e nomes, sem SSM nem parâmetros publicados** (CR-009): VPC `Name=mekano-vpc`; sub-redes pelas tags `kubernetes.io/role/internal-elb=1` e `kubernetes.io/role/elb=1`; cluster `mekano-eks` por data sources do EKS e do provedor OIDC; tag `kubernetes.io/cluster/mekano-eks=shared`. As stacks `network` e `cluster` são separadas, com os workflows `infra-shared.yml` (manual, OIDC, sem destroy) e `terraform-validate.yml`. O `mekano-shared-infra` e os repositórios K8s e Database arquivados servem só de referência para copiar o que for útil.
 
 **Acceptance Criteria:**
 - **rede e cluster criados pelo repositório da OS:** Dado o Terraform do repositório da OS (Mekano-OS-Service-API), Quando se verifica o que ele provisiona, Então ele cria a rede e o cluster compartilhados, além da infraestrutura e do banco da própria OS (ADR-021, CR-008)
+- **descoberta por tags e nomes:** Dado o Terraform de um serviço que não é a OS, Quando ele precisa da rede, das sub-redes ou do cluster, Então os encontra por tags e nomes (VPC `mekano-vpc`, sub-redes `internal-elb` e `elb`, cluster `mekano-eks`), sem ler parâmetros publicados (CR-009)
 - **deploy depende da OS:** Dado um serviço que não é a OS, Quando a rede e o cluster da OS ainda não existem, Então o deploy do serviço não é possível, e a ordem de implantação começa pela OS (consequência da ADR-021)
 
 **Dependencies:** — (first task)
 
 **Technical notes:**
 - Decisão (CR-008, ADR-021): rede e cluster compartilhados, criados pelo repositório da OS. A dúvida de ARCHITECTURE §9.2 item 16 está resolvida.
+- Decisão (CR-009, ADR-022, ADR-023): descoberta por tags e nomes, sem SSM; ambiente único na AWS; endpoint público do EKS aberto como risco aceito.
 - Impacto: os 4 outros serviços (RN-050-14 a RN-050-17) e, por interpretação, a função de login (acesso ao RDS do Registry) e a pilha de observabilidade dependem desta task (ARCHITECTURE §9.2 item 19).
 - Versão anterior da task (rede e cluster por serviço, ADR-019, CR-007) **substituída pela ADR-021**.
 
@@ -315,7 +317,7 @@ No repositório Mekano-Billing-Service-API, configurar o deploy do serviço bill
 **Dependencies:** RN-050-13
 
 **Technical notes:**
-- Decisão (CR-008, ADR-021): rede e cluster são só da OS; o deploy deste serviço depende do cluster da OS existir. A dúvida de ARCHITECTURE §9.2 item 16 está resolvida.
+- Decisão (CR-008, ADR-021): rede e cluster são só da OS; o deploy deste serviço depende do cluster da OS existir e o encontra por tags e nomes (CR-009, sem SSM). A dúvida de ARCHITECTURE §9.2 item 16 está resolvida.
 - Task original (rede e cluster por serviço) **substituída pela ADR-021**; o texto anterior não vale.
 
 
@@ -339,7 +341,7 @@ No repositório Mekano-Execution-Service-API, configurar o deploy do serviço ex
 **Dependencies:** RN-050-13
 
 **Technical notes:**
-- Decisão (CR-008, ADR-021): rede e cluster são só da OS; o deploy deste serviço depende do cluster da OS existir. A dúvida de ARCHITECTURE §9.2 item 16 está resolvida.
+- Decisão (CR-008, ADR-021): rede e cluster são só da OS; o deploy deste serviço depende do cluster da OS existir e o encontra por tags e nomes (CR-009, sem SSM). A dúvida de ARCHITECTURE §9.2 item 16 está resolvida.
 - Task original (rede e cluster por serviço) **substituída pela ADR-021**; o texto anterior não vale.
 
 
@@ -363,7 +365,7 @@ No repositório Mekano-Registry-Service-API, configurar o deploy do serviço reg
 **Dependencies:** RN-050-13
 
 **Technical notes:**
-- Decisão (CR-008, ADR-021): rede e cluster são só da OS; o deploy deste serviço depende do cluster da OS existir. A dúvida de ARCHITECTURE §9.2 item 16 está resolvida.
+- Decisão (CR-008, ADR-021): rede e cluster são só da OS; o deploy deste serviço depende do cluster da OS existir e o encontra por tags e nomes (CR-009, sem SSM). A dúvida de ARCHITECTURE §9.2 item 16 está resolvida.
 - Task original (rede e cluster por serviço) **substituída pela ADR-021**; o texto anterior não vale.
 
 
@@ -387,5 +389,5 @@ No repositório Mekano-Supplies-Purchase-Request-Service-API, configurar o deplo
 **Dependencies:** RN-050-13
 
 **Technical notes:**
-- Decisão (CR-008, ADR-021): rede e cluster são só da OS; o deploy deste serviço depende do cluster da OS existir. A dúvida de ARCHITECTURE §9.2 item 16 está resolvida.
+- Decisão (CR-008, ADR-021): rede e cluster são só da OS; o deploy deste serviço depende do cluster da OS existir e o encontra por tags e nomes (CR-009, sem SSM). A dúvida de ARCHITECTURE §9.2 item 16 está resolvida.
 - Task original (rede e cluster por serviço) **substituída pela ADR-021**; o texto anterior não vale.

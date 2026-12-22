@@ -103,3 +103,29 @@
 **Justificativa:** respostas do operador às dúvidas técnicas levantadas na atualização dos documentos pela CR-007.
 **Downstreams afetados:** DATA_MODEL, API_CONTRACTS, ERROR_CATALOG, ARCHITECTURE, SECURITY, ACCEPTANCE_CRITERIA, TEST_STRATEGY, TRACEABILITY, analysis/ e delivery/ das RN-028, 050, 052, 056, 062, 063 e 064.
 **Aprovação:** victor-souza-dev, 19/12/2026.
+
+## CR-009 — Descoberta da rede e do cluster por tags e nomes
+> state: approved
+
+**Data:** 20/12/2026
+**Solicitante:** victor-souza-dev
+**RN afetada:** RN-050
+**Origem:** evolucao
+**Impacto visual:** não
+**Descrição:** na implementação da RN-050-13, o operador decidiu que os outros serviços descobrem a rede e o cluster criados pela OS por tags e nomes, sem publicar parâmetros (SSM). Registra também o ambiente único na AWS (ADR-023) e o endpoint público do EKS aberto como risco aceito (ADR-022).
+**Justificativa:** respostas do operador durante a implementação em 20/12/2026.
+**Downstreams afetados:** ARCHITECTURE (§7 e §9), SECURITY (riscos), TRACEABILITY, analysis/ e delivery/ da RN-050 (tasks 13 a 17).
+**Aprovação:** victor-souza-dev, 20/12/2026.
+
+## CR-010 — Estorno manual na compensação e cliente no orçamento manual
+> state: approved
+
+**Data:** 20/12/2026
+**Solicitante:** victor-souza-dev
+**RN afetada:** RN-004, RN-016
+**Origem:** requisito-mal-capturado
+**Impacto visual:** não
+**Descrição:** (1) Quando uma OS Em execução é cancelada e o pagamento foi confirmado manualmente, o Billing deve emitir o evento de estorno e gerar alerta para a recepção realizar o estorno manual, em vez de só registrar log (RN-004). (2) Quando o orçamento é criado por requisição manual para uma OS, o Billing obtém o cliente da OS, para o aviso por WhatsApp ser enviado (RN-016, RN-028).
+**Justificativa:** achados da revisão do Billing (onda 5) em 20/12/2026, aprovados pelo operador.
+**Downstreams afetados:** API_CONTRACTS, ARCHITECTURE, ACCEPTANCE_CRITERIA, TRACEABILITY, analysis/ e delivery/ das RN-004 e RN-016, e o código do Billing.
+**Aprovação:** victor-souza-dev, 20/12/2026.

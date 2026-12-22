@@ -188,3 +188,30 @@
 **Context:** A ADR-019 dizia que cada serviço provisiona toda a sua infraestrutura, inclusive rede e cluster. Ao ver o custo de um cluster por serviço na AWS, o operador escolheu compartilhar. Respostas em `meetings/2026-12-19-12.md`.
 **Decision:** A rede e o cluster são criados pelo repositório da OS (Mekano-OS-Service-API) e compartilhados. Cada um dos outros quatro serviços faz o deploy nele, com namespace, banco e pipeline próprios. O mekano-shared-infra e os repositórios arquivados continuam só como referência.
 **Consequences:** Ajusta a RN-050 e a ADR-019 (sai a exigência de rede e cluster próprios por serviço). Os serviços passam a depender do repositório da OS para a infraestrutura de rede e cluster, o que acopla a ordem de implantação.
+
+## ADR-022: Endpoint público do EKS aberto, como risco aceito
+
+**Status:** Accepted
+**Date:** 20/12/2026
+**Decider:** victor-souza-dev
+**Context:** O Terraform do cluster compartilhado (RN-050-13, ADR-021) deixa o endpoint público do EKS aberto a 0.0.0.0/0, porque o deploy pelo GitHub Actions precisa alcançar o cluster. Resposta do operador na sessão de desenvolvimento de 20/12/2026.
+**Decision:** O endpoint fica aberto como risco aceito do projeto acadêmico, sem dados reais. O acesso continua protegido pela autenticação do EKS (IAM e access entries).
+**Consequences:** Superfície de ataque maior que a de um endpoint restrito. Reavaliar se algum dado real for usado (charter §5, compliance). Mesmo padrão das ADR-003 e ADR-007.
+
+## ADR-023: Um único ambiente na AWS
+
+**Status:** Accepted
+**Date:** 20/12/2026
+**Decider:** victor-souza-dev
+**Context:** Os nomes mekano-vpc e mekano-eks do Terraform não têm sufixo de ambiente, então cabe um ambiente por conta AWS. Resposta do operador em 20/12/2026.
+**Decision:** O produto tem um único ambiente na AWS, com uma VPC e um cluster para todos os serviços.
+**Consequences:** Reduz o custo na AWS e basta para a avaliação dos professores. Não há separação entre dev e prod: o deploy automático e os testes manuais compartilham o mesmo ambiente.
+
+## ADR-024: Reembolso informado pelo Mercado Pago é registrado como estorno
+
+**Status:** Accepted
+**Date:** 21/12/2026
+**Decider:** victor-souza-dev
+**Context:** O review do Billing (21/12/2026) mostrou que o aviso de reembolso do Mercado Pago (status `refunded`) falhava com erro e nunca chegava ao Billing, porque o pedido só aceita ser estornado a partir de PAGO. Relacionada à RN-004 e à RN-026.
+**Decision:** Quando o gateway informa `refunded` para um pedido PAGO, o Billing marca o pedido como ESTORNADO e emite `PagamentoEstornado`, de forma idempotente. Se o pedido ainda não estava pago, o aviso é ignorado com log, sem erro e sem desfazer a transação. O aviso nunca falha por esse motivo.
+**Consequences:** Um reembolso feito direto no painel do Mercado Pago passa a refletir no Billing e na OS. O comportamento complementa a RN-004 sem alterá-la, por isso não exige CR.
