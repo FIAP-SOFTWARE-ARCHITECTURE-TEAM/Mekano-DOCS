@@ -64,6 +64,14 @@ gh variable set REGISTRY_API_URL -R $B -b "http://mekano-registry-service.mekano
 gh variable set OS_API_URL -R $B -b "http://mekano-os-service.mekano.svc.cluster.local/api/v1"
 ```
 
+Registry, que consulta a OS antes de excluir cliente ou peça (RN-031):
+
+```powershell
+gh variable set OS_API_URL -R "$O/Mekano-Registry-Service-API" -b "http://mekano-os-service.mekano.svc.cluster.local/api/v1"
+```
+
+O `AUTH_API_URL` do Registry é gravado no passo 5, junto com os demais.
+
 Observabilidade, com uma senha nova de 12 ou mais caracteres:
 
 ```powershell
@@ -122,7 +130,7 @@ Grave a URL do API Gateway, que aparece na saída do Terraform no log do deploy:
 
 ```powershell
 $auth = "<url do API Gateway>"
-"OS-Service-API","Billing-Service-API","Supplies-Purchase-Request-Service-API","Execution-Service-API" | % {
+"OS-Service-API","Registry-Service-API","Billing-Service-API","Supplies-Purchase-Request-Service-API","Execution-Service-API" | % {
   gh variable set AUTH_API_URL -R "$O/Mekano-$_" -b $auth
 }
 ```
@@ -139,6 +147,8 @@ O resumo do workflow mostra a URL do balanceador interno. Então:
 gh variable set REGISTRY_API_URL -R $S -b "http://<hostname-do-NLB>/api/v4"
 gh workflow run deploy.yml -R $S --ref main -f action=deploy
 ```
+
+Até a OS ser implantada (fim do passo 7), excluir cliente ou peça responde 503. É esperado.
 
 **Teste um login antes de seguir.** É aqui que se confirma se a Lambda alcança o Registry.
 
