@@ -261,3 +261,7 @@ Sem checklist LGPD (ADR-007); `PROJECT_CHARTER.md` mantém `compliance: false`. 
 | RN-006 | §5 |
 | RN-047, RN-048 | §4 (RN-048 também para a falha definitiva do aviso por WhatsApp) |
 | RN-039 | §2.1 e §2.2 (Almoxarife) |
+
+## Observabilidade no cluster (CR-012, ADR-026)
+
+O Grafana, o Prometheus, o Loki e o Tempo não têm exposição pública; o acesso ao Grafana é por port-forward, com senha em Secret do Kubernetes. Traces e logs não levam CPF, senha, token nem dados de pagamento.

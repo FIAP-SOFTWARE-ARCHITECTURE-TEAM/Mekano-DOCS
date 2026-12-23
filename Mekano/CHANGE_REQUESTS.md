@@ -142,3 +142,16 @@
 **Justificativa:** o enunciado da fase 4 proíbe um serviço acessar diretamente o banco de outro.
 **Downstreams afetados:** API_CONTRACTS, SECURITY, ARCHITECTURE, DATA_MODEL, ACCEPTANCE_CRITERIA, código do Registry e do Mekano-Serverless.
 **Aprovação:** victor-souza-dev, 22/12/2026.
+
+## CR-012 — Observabilidade dentro do cluster e rastreamento distribuído
+> state: approved
+
+**Data:** 22/12/2026
+**Solicitante:** victor-souza-dev
+**RN afetada:** RN-056
+**Origem:** requisito-mal-capturado
+**Impacto visual:** não
+**Descrição:** A pilha de observabilidade passa a rodar dentro do cluster Kubernetes e ganha rastreamento distribuído: os cinco serviços emitem traces OpenTelemetry, guardados no Grafana Tempo, inclusive através das filas. Traces seguem a retenção de 7 dias.
+**Justificativa:** a fase 4 pede monitoramento e tracing no vídeo, e os serviços rodam no EKS.
+**Downstreams afetados:** ARCHITECTURE, SECURITY, ACCEPTANCE_CRITERIA, código dos cinco serviços e do repositório de observabilidade.
+**Aprovação:** victor-souza-dev, 22/12/2026.

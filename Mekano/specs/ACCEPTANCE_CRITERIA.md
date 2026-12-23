@@ -880,6 +880,11 @@ Cenários em Gherkin (Dado, Quando, Então), um bloco por RN, derivados do padr�
 - Quando uma requisição chega com `X-Correlation-Id`
 - Então os logs JSON trazem o identificador e `/q/metrics` expõe métricas Prometheus
 
+### Cenário: rastreamento de uma OS entre serviços
+- Dado os serviços enviando traces ao Tempo
+- Quando uma ordem de serviço dispara uma chamada REST ou uma mensagem para outro serviço
+- Então o Grafana mostra um único trace com os trechos dos serviços envolvidos (CR-012)
+
 ### Cenário: a pilha monitora os 5 serviços
 - Dado a pilha de observabilidade (Prometheus, Grafana, Loki e Alloy)
 - Quando se verifica a raspagem de métricas e o recebimento de logs

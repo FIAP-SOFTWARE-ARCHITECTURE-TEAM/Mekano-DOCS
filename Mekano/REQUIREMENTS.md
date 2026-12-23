@@ -624,11 +624,13 @@ A `main` de todo microsserviço deve exigir PR, CI verde (build, testes, cobertu
 ## RN-056 — Observabilidade
 > state: draft
 
-Todo microsserviço deve expor métricas, logs em JSON e identificador de correlação, e Prometheus e Grafana são a ferramenta de observabilidade (ADR-011). A pilha de observabilidade (Prometheus, Grafana, Loki e Alloy) deve monitorar os cinco serviços, com painéis e alertas, e o repositório de observabilidade passa a fazer parte do produto. A senha do Grafana deve ficar em segredo fora do repositório, a senha exposta deve ser trocada, o acesso deve ser restrito, e métricas e logs devem ser retidos por 7 dias. _(confirmada pelo operador em 19/12/2026; padrão ubiquitous)_
+Todo microsserviço deve expor métricas, logs em JSON, identificador de correlação e rastreamento distribuído, e Prometheus e Grafana são a ferramenta de observabilidade (ADR-011). A pilha de observabilidade (Prometheus, Grafana, Loki, Alloy e Tempo) deve rodar no cluster e monitorar os cinco serviços, com painéis e alertas, e o repositório de observabilidade passa a fazer parte do produto. A senha do Grafana deve ficar em segredo fora do repositório, a senha exposta deve ser trocada, o acesso deve ser restrito, e métricas, logs e traces devem ser retidos por 7 dias. _(confirmada pelo operador em 19/12/2026; padrão ubiquitous)_
 
 > Detalhada pela CR-008 em 19/12/2026.
 
 > Detalhada pela CR-006 em 19/12/2026.
+
+> Alterada pela CR-012 em 22/12/2026: pilha no cluster e rastreamento distribuído (ADR-026).
 
 > Promovida do PEND-F4-08 em 19/12/2026.
 

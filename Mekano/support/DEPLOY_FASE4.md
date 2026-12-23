@@ -41,7 +41,7 @@ Organização (pela página de segredos): `GHCR_PULL_TOKEN`, token clássico só
 
 ```powershell
 $role = "<ARN da role OIDC>"
-"Billing-Service-API","Execution-Service-API" | % { gh variable set AWS_ROLE_ARN -R "$O/Mekano-$_" -b $role }
+"Billing-Service-API","Execution-Service-API","infrastructure-Observability" | % { gh variable set AWS_ROLE_ARN -R "$O/Mekano-$_" -b $role }
 ```
 
 A role que cria o cluster já vira administradora dele. Se os outros serviços usarem **outra** role para o deploy, informe-a:
@@ -69,6 +69,8 @@ Observabilidade, com uma senha nova de 12 ou mais caracteres:
 ```powershell
 gh secret set GRAFANA_ADMIN_PASSWORD -R "$O/Mekano-infrastructure-Observability"
 ```
+
+O PR de observabilidade do OS (#17) vai para a `develop` e precisa estar mergeado antes do release do passo 7.
 
 ## 2. Rede e cluster (OS, a partir da `develop`)
 
@@ -164,9 +166,24 @@ gh pr create -R $OS --base main --head develop --title "Release fase 4" --body "
 gh pr merge <numero> -R $OS --merge      # depois da aprovação
 ```
 
-## 8. Observabilidade: ainda não implantar
+## 8. Observabilidade (depois dos serviços)
 
-O workflow lê a URL de métricas de um parâmetro SSM da arquitetura anterior, e o Prometheus ainda não coleta os cinco serviços. Ajustar antes de implantar (RN-056). O PR #8 pode ser mergeado, porque o Terraform só roda por acionamento manual.
+A pilha roda no próprio cluster (ADR-026). Cadastre antes o secret `GRAFANA_ADMIN_PASSWORD` (passo 1); `GF_SMTP_USER` e `GF_SMTP_PASSWORD` são opcionais e servem para o envio dos alertas por e-mail. A role precisa aceitar este repositório e o environment escolhido, e ter acesso ao cluster.
+
+```powershell
+$OBS = "$O/Mekano-infrastructure-Observability"
+gh pr merge 8 -R $OBS --merge
+gh workflow run cd.yml -R $OBS --ref main -f environment=prod
+```
+
+O Grafana não é público. Para acessar:
+
+```powershell
+kubectl -n observability get svc
+kubectl -n observability port-forward svc/grafana 3000:3000
+```
+
+Se a pilha antiga de ECS ainda existir na AWS, destrua-a com o Terraform do commit `367a0db` do repositório de observabilidade.
 
 ## 9. Depois do vídeo
 

@@ -226,3 +226,12 @@
 **Context:** A ADR-012 permitia que a função de login lesse o banco do Registry. A fase 4 proíbe o acesso de um serviço ao banco de outro. CR-011.
 **Decision:** A função de login usa rotas internas do Registry: `POST /internal/auth/clientes/consulta` e `POST /internal/auth/equipe/verificacao`, aceitas só com o perfil `service:auth`. O CPF vai no corpo, nunca na URL. A conferência da senha da equipe acontece no Registry. Se o Registry estiver indisponível, o login responde 503. Substitui a ADR-012 e ajusta as ADR-018 e ADR-020 quanto à forma de leitura.
 **Consequences:** A exceção de banco compartilhado deixa de existir e o usuário de banco somente leitura não é mais necessário. O login passa a depender do Registry no ar, e a função precisa alcançar o Registry pela rede.
+
+## ADR-026: Pilha de observabilidade no cluster, com Grafana Tempo
+
+**Status:** Accepted
+**Date:** 22/12/2026
+**Decider:** victor-souza-dev
+**Context:** A pilha rodava em AWS ECS e coletava só o monólito; os cinco serviços rodam no EKS e nenhum tinha rastreamento distribuído. CR-012.
+**Decision:** Prometheus, Grafana, Loki, Alloy e Tempo passam a ser manifestos Kubernetes do repositório de observabilidade, no namespace `observability`. O Prometheus descobre os serviços pelo cluster. Os serviços enviam traces por OTLP, e o contexto do trace acompanha as mensagens. O Grafana não fica público: o acesso é por port-forward. A ADR-011 continua valendo.
+**Consequences:** Dá para validar e demonstrar no cluster local. O Terraform de ECS deixa de ser usado. A pilha divide os nós com os serviços e precisa de volumes persistentes.

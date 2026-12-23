@@ -1,5 +1,13 @@
 # Change History
 
+## 22/12/2026 — Observabilidade no cluster e tracing (CR-012)
+
+### Added
+- CR-012, ADR-026 e o cenário de rastreamento.
+
+### Changed
+- RN-056: pilha no cluster, com rastreamento distribuído.
+
 ## 22/12/2026 — Login por API do Registry (CR-011)
 
 ### Added
