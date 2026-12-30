@@ -77,16 +77,16 @@ Fonte: OS §3 @b368afb.
 
 | # | Método e caminho | RN | Códigos | Estado |
 |---|---|---|---|---|
-| 1.1 | `POST /os` `{clienteUuid, veiculoUuid, descricaoProblema, itens[]}` | RN-005, RN-006 | 201 + Location, 400, 404 (cliente, veículo ou item inexistente ou inativo), 422 (veículo não pertence ao cliente) | existente |
+| 1.1 | `POST /os` `{clienteUuid, veiculoUuid, descricaoProblema, itens[]}` | RN-005, RN-006 | 201 + Location, 400, 404 (cliente, veículo ou item inexistente ou inativo), 422 (veículo não pertence ao cliente), **503** (Registry ou login indisponível, ERR-078) | existente |
 | 1.2 | `GET /os?page&size&sort` | RN-013 | 200 | existente |
 | 1.3 | `GET /os/filtro?status&clienteId&veiculoId&dataInicio&dataFim&page&size` | RN-013 | 200; ordem: Em execução, **Aguardando execução**, Aguardando aprovação, Em diagnóstico, Recebida, e a mais antiga primeiro (a prioridade manual existe só no Execution, §3.7); exclui Finalizada e Entregue | existente (ordem a conferir; lista sem total hoje) |
 | 1.4 | `GET /os/tempo-medio?dataInicio&dataFim` | RN-057 | 200 `{tempoMedio, porMecanico[]}`; inclui o tempo pausado | existente |
 | 1.5 | `GET /os/{id}/status` | RN-046 | 200 `{uuid, status, criadoEm, atualizadoEm}` (timestamps UTC com `Z`), **401 sem token**, **403** (cliente consultando OS de outro). **Hoje público**; alvo (CR-002): exige login. **Cliente consulta só a própria OS (403 se a OS é de outro cliente; código proposto)**; a equipe (recepção, mecânico, **almoxarife**, administrador) consulta qualquer OS (CR-003, RN-046; o almoxarife foi confirmado na CR-004, `ARCHITECTURE.md` §9.1 item 27); Execution usa token de serviço | alterado |
 | 1.6 | `GET /os/{id}` | — | 200, 404 | existente |
 | 1.7 | `GET /os/{id}/detalhamento` | RN-012 | 200: OS + itens + `orcamentoUuid` + `statusEntrega` + histórico de status (RN-006). Campos de orçamento chegam pelo evento `OrcamentoGerado` (a OS não chama o Billing) | novo (previsto e ausente, D-29) |
-| 1.8 | `PUT /os/{id}` (dados da OS) | — | 200, 409 (só na OS `RECEBIDA`) | existente |
+| 1.8 | `PUT /os/{id}` (dados da OS) | — | 200, 409 (só na OS `RECEBIDA`), **503** (Registry ou login indisponível, ERR-078) | existente |
 | 1.9 | `PUT /os/{id}/iniciar-diagnostico` | — | 200, 404, 409 | existente |
-| 1.10 | `PUT /os/{id}/finalizar-diagnostico` `{descricao, itens[]}` | RN-016 | 200, 400, 409; publica `DiagnosticoFinalizado` | existente |
+| 1.10 | `PUT /os/{id}/finalizar-diagnostico` `{descricao, itens[]}` | RN-016 | 200, 400, 409, **503** (só com itens, ERR-078); publica `DiagnosticoFinalizado` | existente |
 | 1.11 | `PUT /os/{id}/iniciar-execucao` `{mecanicoUuid, observacao}` | — | 200, 409 | existente |
 | 1.12 | `PUT /os/{id}/finalizar-execucao` | RN-007 | **Removido**: a finalização só ocorre ao consumir `ExecucaoFinalizada`. O mecânico não finaliza direto na OS | remover |
 | 1.13 | `PUT /os/{id}/cancelar` `{motivo}` | RN-001, RN-002, RN-004, RN-009 | 200, 400 (motivo vazio), 404, **409** se a OS já está Finalizada (RN-002), Entregue ou Cancelada. Aceita `EM_EXECUCAO` (RN-001). Cliente não cancela. Publica `OSCancelada` | alterado (hoje `EM_EXECUCAO` é recusada com 422, D-01) |

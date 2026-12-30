@@ -91,7 +91,8 @@ Consulta por identificador **não** devolve 404 para registro inativo no Registr
 | ERR-075 | Execution, Billing | ambiente | Simulação desabilitada neste ambiente | RN-015 | 403 |
 | ERR-076 | Billing | x-signature | Assinatura do webhook inválida ou ausente | RN-027 | 401 |
 | ERR-077 | Billing | mercadoPago | Falha de comunicação com o Mercado Pago | RN-022 | 502 |
-| ERR-078 | Execution, Registry, Supplies | dependência | Serviço dependente indisponível (OS, Registry); exclusão ou operação não realizada | RN-031 | 503 |
+| ERR-078 | Execution, Registry, Supplies, OS | dependência | Serviço dependente indisponível (OS, Registry, função de login) ou recusa do token de serviço; exclusão ou operação não realizada | RN-031 | 503 |
+| ERR-082 | OS | — | Recusa 400 ou 409 do Registry repassada com mensagem padrão ("Dados de entrada inválidos", "Operação recusada pelo estado atual do recurso"), sem detalhes internos | — | 400, 409 |
 | ERR-079 | Mekano-Serverless (login) | cpf, usuario, origem | Muitas tentativas de login erradas: novas tentativas bloqueadas por 15 minutos (5 tentativas erradas para o mesmo CPF ou usuário, ou da mesma origem). **Código proposto** (CR-008); resposta `429` com `Retry-After` e corpo `{"error": "TOO_MANY_ATTEMPTS", "retry_after_seconds": <n>}` (formato próprio da função, `API_CONTRACTS.md` §10.4). Alternativa compatível: manter `401 AUTHENTICATION_FAILED` no bloqueio | RN-064 | 429 |
 | ERR-080 | Registry | usuario | Já existe usuário da equipe ativo com este nome de usuário (**código proposto**, CR-008; `POST /usuarios-equipe`) | RN-063 | 409 |
 | ERR-081 | Registry | perfil | Somente o administrador cadastra usuários da equipe (**código proposto**, CR-008) | RN-063 | 403 |
